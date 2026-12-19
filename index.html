@@ -1529,6 +1529,7 @@
               <p id="email-delivery-note" style="font-size:12px; color:var(--text-muted); margin-top:2px;">
                 L'envoi automatique expédie le bulletin directement vers votre boîte Gmail via FormSubmit dès qu'une alerte correspond à vos mots-clés.
               </p>
+              <div id="email-status-box" style="display:none; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:600; margin-top:6px;"></div>
             </div>
           </div>
         </div>
@@ -2570,6 +2571,18 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
       const message = customBody || lines.join("\n");
 
+ const statusBox = document.getElementById("email-status-box");
+      const showStatus = (msg, bg, color, border) => {
+        if (!statusBox) return;
+        statusBox.style.display = "block";
+        statusBox.style.background = bg;
+        statusBox.style.color = color;
+        statusBox.style.border = `1px solid ${border}`;
+        statusBox.textContent = msg;
+      };
+
+      showStatus("⏳ Envoi en cours vers FormSubmit...", "#E0F2FE", "#0369A1", "#BAE6FD");
+
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
           method: "POST",
@@ -2584,14 +2597,36 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
             Bulletin_Veille: message
           })
         });
-        const data = await res.json();
-        if (res.ok && (data.success === "true" || data.success === true)) {
-          showToast(isAr ? `تم إرسال النشرة المجمعة إلى ${targetEmail}` : `Email groupé envoyé à ${targetEmail} !`);
-        } else {
-          showToast(isAr ? `تحقق من رابط التأكيد من FormSubmit في ${targetEmail}` : `Vérifiez le lien de confirmation envoyé par FormSubmit à ${targetEmail}.`);
+
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch {}
+
+        if (res.status === 524 || res.status >= 500) {
+          showStatus(
+            `⚠️ Serveur FormSubmit temporairement saturé (HTTP ${res.status}). Réessayez dans 2 minutes.`,
+            "#FEF3C7", "#B45309", "#FCD34D"
+          );
+          return;
         }
-      } catch {
-        showToast(isAr ? `تم حفظ البريد الإلكتروني ${targetEmail} (وضع غير متصل)` : `Email enregistré pour ${targetEmail} (hors-ligne ou bloqueur réseau).`);
+
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          showStatus(
+            `✅ Email envoyé avec succès à ${targetEmail} ! (Vérifiez Boîte de réception ou Spam)`,
+            "#DCFCE7", "#15803D", "#86EFAC"
+          );
+        } else {
+          const serverMsg = data.message || `Réponse serveur (HTTP ${res.status})`;
+          showStatus(
+            `⚠️ Action requise : ${serverMsg}`,
+            "#FEF3C7", "#B45309", "#FCD34D"
+          );
+        }
+      } catch (err) {
+        showStatus(
+          "❌ Connexion impossible à FormSubmit (hors-ligne, bloqueur de pub ou serveur down).",
+          "#FEE2E2", "#B91C1C", "#FCA5A5"
+        );
       }
     }
 
