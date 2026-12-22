@@ -84,28 +84,15 @@
       transition: background-color 0.25s, color 0.25s;
     }
 
-    /* RTL adjustments */
     html[dir="rtl"] .feed-item.alert-match {
       border-left: 1px solid var(--border-subtle);
       border-right: 4px solid var(--accent-amber);
     }
-    html[dir="rtl"] .nav-item {
-      text-align: right;
-    }
-    html[dir="rtl"] .input-group {
-      text-align: right;
-    }
-    html[dir="rtl"] .password-wrapper input {
-      padding: 12px 14px 12px 44px;
-    }
-    html[dir="rtl"] .toggle-pwd {
-      right: auto;
-      left: 12px;
-    }
-    html[dir="rtl"] #toast {
-      right: auto;
-      left: 22px;
-    }
+    html[dir="rtl"] .nav-item { text-align: right; }
+    html[dir="rtl"] .input-group { text-align: right; }
+    html[dir="rtl"] .password-wrapper input { padding: 12px 14px 12px 44px; }
+    html[dir="rtl"] .toggle-pwd { right: auto; left: 12px; }
+    html[dir="rtl"] #toast { right: auto; left: 22px; }
 
     /* ==================== LOCK SCREEN ==================== */
     #lock-screen {
@@ -119,13 +106,7 @@
       z-index: 9999;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-
-    #lock-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    #lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .lock-card {
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
@@ -136,7 +117,6 @@
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
-
     .avatar-ring {
       width: 92px;
       height: 92px;
@@ -149,15 +129,7 @@
       justify-content: center;
       overflow: hidden;
     }
-
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #E2E8F0;
-    }
-
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #E2E8F0; }
     .lock-badge {
       display: inline-block;
       background: #E6FFFA;
@@ -169,40 +141,11 @@
       margin-bottom: 10px;
       border: 1px solid #CCFBF1;
     }
-
-    .lock-card h1 {
-      font-size: 21px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .lock-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      font-weight: 500;
-    }
-
-    .input-group {
-      position: relative;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .password-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
+    .lock-card h1 { font-size: 21px; color: var(--primary); margin-bottom: 4px; }
+    .lock-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; font-weight: 500; }
+    .input-group { position: relative; margin-bottom: 14px; text-align: left; }
+    .input-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+    .password-wrapper { position: relative; display: flex; align-items: center; }
     .password-wrapper input {
       width: 100%;
       padding: 12px 44px 12px 14px;
@@ -214,30 +157,9 @@
       background: var(--bg-surface);
       color: var(--text-main);
     }
-
-    .password-wrapper input:focus {
-      border-color: var(--secondary);
-    }
-
-    .toggle-pwd {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .error-msg {
-      color: #DC2626;
-      font-size: 13px;
-      min-height: 20px;
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-
+    .password-wrapper input:focus { border-color: var(--secondary); }
+    .toggle-pwd { position: absolute; right: 12px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; font-weight: 600; }
+    .error-msg { color: #DC2626; font-size: 13px; min-height: 20px; margin-bottom: 10px; font-weight: 500; }
     .btn-primary {
       width: 100%;
       background: var(--primary);
@@ -250,23 +172,11 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
+    .btn-primary:hover { background: var(--primary-dark); }
 
     /* ==================== APP LAYOUT ==================== */
-    #app-container {
-      display: none;
-      min-height: 100vh;
-    }
-
-    #app-container.active {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-    }
-
-    /* Sidebar */
+    #app-container { display: none; min-height: 100vh; }
+    #app-container.active { display: grid; grid-template-columns: 270px 1fr; }
     .sidebar {
       background: #0F3D5E;
       color: #FFFFFF;
@@ -278,47 +188,11 @@
       top: 0;
       height: 100vh;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 18px;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #FFF;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: #94A3B8;
-    }
-
-    .nav-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 18px; }
+    .brand-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #FFF; flex-shrink: 0; }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11.5px; color: #94A3B8; }
+    .nav-menu { display: flex; flex-direction: column; gap: 6px; }
     .nav-item {
       display: flex;
       align-items: center;
@@ -334,28 +208,11 @@
       text-align: left;
       transition: all 0.2s;
     }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .nav-item.active { background: var(--secondary); color: #FFFFFF; font-weight: 600; }
+    .nav-badge { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
 
-    .nav-item:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-    }
-
-    .nav-item.active {
-      background: var(--secondary);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .nav-badge {
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-.student-card {
+    .student-card {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--radius-md);
@@ -366,7 +223,6 @@
       text-align: center;
       gap: 10px;
     }
-
     .student-avatar-sm {
       width: 90px;
       height: 90px;
@@ -377,32 +233,11 @@
       background: #E2E8F0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
+    .student-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+    .student-info h4 { font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 2px; }
+    .student-info p { font-size: 12px; color: #94A3B8; }
 
-    .student-avatar-sm img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .student-info h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 2px;
-    }
-
-    .student-info p {
-      font-size: 12px;
-      color: #94A3B8;
-    }
-    /* Main Area */
-    .main-content {
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
+    .main-content { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
     .topbar {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -415,544 +250,98 @@
       gap: 14px;
       box-shadow: var(--shadow-sm);
     }
+    .topbar-title h2 { font-size: 19px; color: var(--primary); }
+    .topbar-title p { font-size: 13px; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lang-select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn { padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .btn-teal { background: var(--secondary); color: #FFFFFF; }
+    .btn-teal:hover { background: var(--secondary-hover); }
+    .btn-outline { background: #FFFFFF; color: #0F3D5E; border-color: var(--border-subtle); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: #CBD5E1; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-danger-outline { background: transparent; color: var(--accent-red); border: 1px solid rgba(220, 38, 38, 0.35); }
+    .btn-danger-outline:hover { background: rgba(220, 38, 38, 0.08); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .kpi-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .kpi-sub { font-size: 12px; color: var(--accent-green); font-weight: 600; }
+
+    .view-section { display: none; flex-direction: column; gap: 18px; }
+    .view-section.active { display: flex; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--primary); }
+
+    .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; gap: 10px; align-items: center; }
+    .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 8px; font-size: 13.5px; color: var(--text-main); background: #FFFFFF; outline: none; }
+    .form-control:focus { border-color: var(--secondary); }
+
+    .feed-list { display: flex; flex-direction: column; gap: 12px; }
+    .feed-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 18px; background: #FFFFFF; transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s; display: flex; flex-direction: column; gap: 8px; }
+    .feed-item:hover { box-shadow: var(--shadow-md); border-color: #CBD5E1; }
+    .feed-item.alert-match { border-left: 4px solid var(--accent-amber); background: #FFFBEB; }
+    .feed-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+    .badge-juridique { background: #E0F2FE; color: #0369A1; }
+    .badge-presse { background: #CCFBF1; color: #0F766E; }
+    .badge-source { background: #F1F5F9; color: #0F3D5E; }
+    .badge-alert { background: #FEF3C7; color: var(--accent-amber); }
+    .feed-date { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .feed-title { font-size: 15.5px; font-weight: 700; color: #0F3D5E; }
+    .feed-summary { font-size: 13.8px; color: #334155; }
+    .feed-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--border-subtle); font-size: 12.5px; }
+    .keywords-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kw-tag { background: #F8FAFC; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; }
+    .feed-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .link-btn { color: var(--secondary); font-weight: 600; text-decoration: none; background: none; border: none; cursor: pointer; font-size: 12.5px; }
+    .link-btn:hover { text-decoration: underline; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .source-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: #FFFFFF; }
+    .source-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .source-name { font-weight: 700; font-size: 14.5px; color: #0F3D5E; }
+    .status-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--accent-green); }
+    .status-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green); }
+
+    .chip-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .alert-chip { background: #E0F2FE; color: #0F3D5E; border: 1px solid #BAE6FD; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+    .alert-chip button { background: none; border: none; color: #0369A1; font-weight: 800; cursor: pointer; font-size: 14px; }
+
+    .email-preview { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: #FFFFFF; }
+    .email-header { background: #F8FAFC; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+    .email-body { padding: 16px; font-size: 13.5px; }
+
+    .readme-box { background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; font-size: 14px; }
+    .readme-box h3 { color: var(--secondary); margin: 14px 0 6px; font-size: 16px; }
+    .readme-box h3:first-child { margin-top: 0; }
+    .readme-box ul { padding-left: 20px; margin-bottom: 10px; }
+    .code-snippet { background: #1E293B; color: #E2E8F0; padding: 12px 14px; border-radius: 8px; font-family: Consolas, Monaco, monospace; font-size: 12.5px; overflow-x: auto; margin: 8px 0; direction: ltr; text-align: left; }
+
+    #toast { position: fixed; bottom: 22px; right: 22px; background: #0F3D5E; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); opacity: 0; transform: translateY(15px); pointer-events: none; transition: all 0.3s ease; z-index: 10000; }
+    #toast.show { opacity: 1; transform: translateY(0); }
 
-    .topbar-title h2 {
-      font-size: 19px;
-      color: var(--primary);
-    }
-
-    .topbar-title p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lang-select {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn {
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-
-    .btn-teal {
-      background: var(--secondary);
-      color: #FFFFFF;
-    }
-
-    .btn-teal:hover {
-      background: var(--secondary-hover);
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: #0F3D5E;
-      border-color: var(--border-subtle);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-      border-color: #CBD5E1;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 6px;
-    }
-
-    .btn-danger-outline {
-      background: transparent;
-      color: var(--accent-red);
-      border: 1px solid rgba(220, 38, 38, 0.35);
-    }
-
-    .btn-danger-outline:hover {
-      background: rgba(220, 38, 38, 0.08);
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--accent-green);
-      font-weight: 600;
-    }
-
-    /* Sections */
-    .view-section {
-      display: none;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .view-section.active {
-      display: flex;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      font-size: 13.5px;
-      color: var(--text-main);
-      background: #FFFFFF;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--secondary);
-    }
-
-    /* Veille Feed Items */
-    .feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .feed-item {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      background: #FFFFFF;
-      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .feed-item:hover {
-      box-shadow: var(--shadow-md);
-      border-color: #CBD5E1;
-    }
-
-    .feed-item.alert-match {
-      border-left: 4px solid var(--accent-amber);
-      background: #FFFBEB;
-    }
-
-    .feed-item.is-read {
-      opacity: 0.72;
-    }
-
-    .feed-item.is-fav {
-      box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.45);
-    }
-
-    .feed-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .badge-juridique {
-      background: #E0F2FE;
-      color: #0369A1;
-    }
-
-    .badge-presse {
-      background: #CCFBF1;
-      color: #0F766E;
-    }
-
-    .badge-source {
-      background: #F1F5F9;
-      color: #0F3D5E;
-    }
-
-    .badge-alert {
-      background: #FEF3C7;
-      color: var(--accent-amber);
-    }
-
-    .badge-read {
-      background: #E2E8F0;
-      color: #475569;
-    }
-
-    .feed-date {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .feed-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #0F3D5E;
-    }
-
-    .feed-summary {
-      font-size: 13.8px;
-      color: #334155;
-    }
-
-    .feed-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-subtle);
-      font-size: 12.5px;
-    }
-
-    .keywords-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .kw-tag {
-      background: #F8FAFC;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-    }
-
-    .feed-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .link-btn {
-      color: var(--secondary);
-      font-weight: 600;
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 12.5px;
-    }
-
-    .link-btn:hover {
-      text-decoration: underline;
-    }
-
-    /* Two Column Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    /* Sources Grid */
-    .sources-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
-    }
-
-    .source-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      background: #FFFFFF;
-    }
-
-    .source-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .source-name {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: #0F3D5E;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent-green);
-    }
-
-    .status-dot::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-    }
-
-    /* Alert Keywords Chips */
-    .chip-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .alert-chip {
-      background: #E0F2FE;
-      color: #0F3D5E;
-      border: 1px solid #BAE6FD;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .alert-chip button {
-      background: none;
-      border: none;
-      color: #0369A1;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    /* Email Preview Box */
-    .email-preview {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: #FFFFFF;
-    }
-
-    .email-header {
-      background: #F8FAFC;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 13px;
-    }
-
-    .email-body {
-      padding: 16px;
-      font-size: 13.5px;
-    }
-
-    /* Readme Box */
-    .readme-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      font-size: 14px;
-    }
-
-    .readme-box h3 {
-      color: var(--secondary);
-      margin: 14px 0 6px;
-      font-size: 16px;
-    }
-
-    .readme-box h3:first-child {
-      margin-top: 0;
-    }
-
-    .readme-box ul {
-      padding-left: 20px;
-      margin-bottom: 10px;
-    }
-
-    .code-snippet {
-      background: #1E293B;
-      color: #E2E8F0;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 12.5px;
-      overflow-x: auto;
-      margin: 8px 0;
-      direction: ltr;
-      text-align: left;
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #0F3D5E;
-      color: #FFFFFF;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      opacity: 0;
-      transform: translateY(15px);
-      pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 10000;
-    }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Print / Official Report Styles */
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #1E293B !important;
-      }
-      .sidebar, .topbar-actions, .filter-bar, .no-print, #lock-screen {
-        display: none !important;
-      }
-      #app-container.active {
-        display: block;
-      }
-      .main-content {
-        padding: 0;
-      }
-      .card {
-        box-shadow: none;
-        border: 1px solid #CBD5E1;
-      }
-      .print-header {
-        display: flex !important;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 2px solid #0F3D5E;
-        padding-bottom: 12px;
-        margin-bottom: 18px;
-      }
+      body { background: #FFFFFF !important; color: #1E293B !important; }
+      .sidebar, .topbar-actions, .filter-bar, .no-print, #lock-screen { display: none !important; }
+      #app-container.active { display: block; }
+      .main-content { padding: 0; }
+      .card { box-shadow: none; border: 1px solid #CBD5E1; }
+      .print-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 2px solid #0F3D5E; padding-bottom: 12px; margin-bottom: 18px; }
     }
+    .print-header { display: none; }
 
-    .print-header {
-      display: none;
-    }
-
-    @media (max-width: 1120px) {
-      .filter-bar {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-    }
-
+    @media (max-width: 1120px) { .filter-bar { grid-template-columns: 1fr 1fr 1fr; } }
     @media (max-width: 920px) {
-      #app-container.active {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        position: static;
-        height: auto;
-      }
-      .filter-bar, .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      #app-container.active { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .filter-bar, .grid-2 { grid-template-columns: 1fr; }
     }
-  
+
     /* ==================== ASSISTANT CGI (2007-2026) ==================== */
     .cgi-hero {
       background: linear-gradient(135deg, #0F3D5E 0%, #0F5C75 55%, #0D9488 100%);
@@ -963,365 +352,57 @@
       position: relative;
       overflow: hidden;
     }
-    .cgi-hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      pointer-events: none;
-    }
-    .cgi-hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 1;
-    }
-    .cgi-hero h3 {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      margin-bottom: 4px;
-    }
-    .cgi-hero p {
-      font-size: 13.5px;
-      color: #E0F2FE;
-      max-width: 720px;
-    }
-    .cgi-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      backdrop-filter: blur(4px);
-    }
-    .cgi-search-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-    .cgi-search-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.96);
-      color: #0F172A;
-      font-size: 15px;
-      font-weight: 500;
-      outline: none;
-      transition: all 0.2s;
-    }
-    .cgi-search-input:focus {
-      border-color: #5EEAD4;
-      box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.25);
-    }
-    .cgi-btn-search {
-      background: #F59E0B;
-      color: #FFFFFF;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-    }
-    .cgi-btn-search:hover {
-      background: #D97706;
-      transform: translateY(-1px);
-    }
-    .cgi-btn-rapport {
-      background: #FFFFFF;
-      color: #0F3D5E;
-      border: none;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-    .cgi-btn-rapport:hover:not(:disabled) {
-      background: #CCFBF1;
-      color: #0F766E;
-      transform: translateY(-1px);
-    }
-    .cgi-btn-rapport:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-    .cgi-quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-      align-items: center;
-    }
-    .cgi-quick-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #BAE6FD;
-    }
-    .cgi-chip {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .cgi-chip:hover {
-      background: #FFFFFF;
-      color: #0F3D5E;
-    }
-
-    /* Stats Bar */
-    .cgi-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    .cgi-stat-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      box-shadow: var(--shadow-sm);
-    }
-    .cgi-stat-box .label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .cgi-stat-box .val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .cgi-hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 190px; height: 190px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); pointer-events: none; }
+    .cgi-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; position: relative; z-index: 1; }
+    .cgi-hero h3 { font-size: 21px; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 4px; }
+    .cgi-hero p { font-size: 13.5px; color: #E0F2FE; max-width: 720px; }
+    .cgi-status-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #FFFFFF; backdrop-filter: blur(4px); }
+    .cgi-search-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; position: relative; z-index: 1; }
+    .cgi-search-input { width: 100%; padding: 13px 16px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.96); color: #0F172A; font-size: 15px; font-weight: 500; outline: none; transition: all 0.2s; }
+    .cgi-search-input:focus { border-color: #5EEAD4; box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.25); }
+    .cgi-btn-search { background: #F59E0B; color: #FFFFFF; border: none; padding: 13px 22px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+    .cgi-btn-search:hover { background: #D97706; transform: translateY(-1px); }
+    .cgi-btn-rapport { background: #FFFFFF; color: #0F3D5E; border: none; padding: 13px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    .cgi-btn-rapport:hover:not(:disabled) { background: #CCFBF1; color: #0F766E; transform: translateY(-1px); }
+    .cgi-btn-rapport:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cgi-quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 1; align-items: center; }
+    .cgi-quick-label { font-size: 12px; font-weight: 600; color: #BAE6FD; }
+    .cgi-chip { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.18s; }
+    .cgi-chip:hover { background: #FFFFFF; color: #0F3D5E; }
+    .cgi-stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .cgi-stat-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow-sm); }
+    .cgi-stat-box .label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .cgi-stat-box .val { font-size: 22px; font-weight: 800; color: var(--primary); }
     .cgi-stat-box.teal .val { color: #0D9488; }
     .cgi-stat-box.amber .val { color: #D97706; }
     .cgi-stat-box.indigo .val { color: #4F46E5; }
-
-    /* Filters Row */
-    .cgi-filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-    }
-    .cgi-filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .cgi-pill-toggle {
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .cgi-pill-toggle.active {
-      background: #0F3D5E;
-      color: #FFFFFF;
-      border-color: #0F3D5E;
-    }
-
-    /* Timeline Results */
-    .cgi-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .cgi-year-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-left: 5px solid #0D9488;
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s, transform 0.15s;
-    }
-    .cgi-year-card:hover {
-      box-shadow: var(--shadow-md);
-    }
-    .cgi-year-card.changed {
-      border-left-color: #D97706;
-    }
-    body.dark-mode .cgi-year-card {
-      background: var(--bg-surface);
-    }
-    html[dir="rtl"] .cgi-year-card {
-      border-left: 1px solid var(--border-subtle);
-      border-right: 5px solid #0D9488;
-    }
-    html[dir="rtl"] .cgi-year-card.changed {
-      border-right-color: #D97706;
-    }
-    .cgi-year-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .cgi-year-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #0F3D5E, #0D9488);
-      color: #FFFFFF;
-      padding: 5px 14px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      font-weight: 800;
-    }
-    .cgi-year-card.changed .cgi-year-badge {
-      background: linear-gradient(135deg, #B45309, #F59E0B);
-    }
-    .cgi-impot-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #E0F2FE;
-      color: #0369A1;
-    }
-    .cgi-change-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #FEF3C7;
-      color: #B45309;
-    }
-    .cgi-same-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #DCFCE7;
-      color: #15803D;
-    }
-    .cgi-article-block {
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      margin-top: 8px;
-    }
-    .cgi-article-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    body.dark-mode .cgi-article-title {
-      color: #7DD3FC;
-    }
-    .cgi-article-text {
-      font-size: 13.6px;
-      line-height: 1.68;
-      color: var(--text-main);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .cgi-hl {
-      background: #FEF08A;
-      color: #0F172A;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-    .cgi-empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-subtle);
-      border-radius: 14px;
-      color: var(--text-muted);
-    }
-    .cgi-empty-state h4 {
-      color: var(--primary);
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-    .cgi-loader {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 12px;
-      display: none;
-    }
-    .cgi-loader.active {
-      display: block;
-    }
-    .cgi-loader-bar {
-      height: 100%;
-      width: 0%;
-      background: #5EEAD4;
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-    @media (max-width: 760px) {
-      .cgi-search-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    .cgi-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; }
+    .cgi-filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .cgi-pill-toggle { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-main); cursor: pointer; transition: all 0.18s; }
+    .cgi-pill-toggle.active { background: #0F3D5E; color: #FFFFFF; border-color: #0F3D5E; }
+    .cgi-timeline { display: flex; flex-direction: column; gap: 14px; }
+    .cgi-year-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 5px solid #0D9488; border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s, transform 0.15s; }
+    .cgi-year-card:hover { box-shadow: var(--shadow-md); }
+    .cgi-year-card.changed { border-left-color: #D97706; }
+    html[dir="rtl"] .cgi-year-card { border-left: 1px solid var(--border-subtle); border-right: 5px solid #0D9488; }
+    html[dir="rtl"] .cgi-year-card.changed { border-right-color: #D97706; }
+    .cgi-year-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .cgi-year-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0F3D5E, #0D9488); color: #FFFFFF; padding: 5px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 800; }
+    .cgi-year-card.changed .cgi-year-badge { background: linear-gradient(135deg, #B45309, #F59E0B); }
+    .cgi-impot-badge { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #E0F2FE; color: #0369A1; }
+    .cgi-change-badge { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #B45309; }
+    .cgi-same-badge { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #DCFCE7; color: #15803D; }
+    .cgi-article-block { padding: 12px 14px; border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-top: 8px; }
+    .cgi-article-title { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    body.dark-mode .cgi-article-title { color: #7DD3FC; }
+    .cgi-article-text { font-size: 13.6px; line-height: 1.68; color: var(--text-main); white-space: pre-wrap; word-break: break-word; }
+    .cgi-hl { background: #FEF08A; color: #0F172A; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    .cgi-empty-state { text-align: center; padding: 40px 20px; background: var(--bg-surface); border: 1px dashed var(--border-subtle); border-radius: 14px; color: var(--text-muted); }
+    .cgi-empty-state h4 { color: var(--primary); font-size: 16px; margin-bottom: 6px; }
+    .cgi-loader { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; margin-top: 12px; display: none; }
+    .cgi-loader.active { display: block; }
+    .cgi-loader-bar { height: 100%; width: 0%; background: #5EEAD4; border-radius: 999px; transition: width 0.2s ease; }
+    @media (max-width: 760px) { .cgi-search-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1350,7 +431,6 @@
 
   <!-- ==================== MAIN APP ==================== -->
   <div id="app-container">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div>
         <div class="brand">
@@ -1396,9 +476,7 @@
       </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
-      <!-- Print Header -->
       <div class="print-header">
         <div>
           <h2 style="color:#0F3D5E;">BULLETIN DE VEILLE JURIDIQUE ET FISCALE — MAROC</h2>
@@ -1411,7 +489,6 @@
         </div>
       </div>
 
-      <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-title">
           <h2 id="page-heading" data-i18n="pageHeading">Tableau de Bord — Veille Stratégique</h2>
@@ -1429,7 +506,6 @@
         </div>
       </header>
 
-      <!-- KPI Cards -->
       <section class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label" data-i18n="kpiTotalLabel">Nouvelles Dispositions & Articles</span>
@@ -1453,7 +529,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 1: DASHBOARD & FLUX ==================== -->
       <section class="view-section active" id="view-dashboard">
         <div class="card no-print">
           <div class="filter-bar">
@@ -1488,7 +563,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: ALERTES & EMAIL ==================== -->
       <section class="view-section" id="view-alerts">
         <div class="grid-2">
           <div class="card">
@@ -1527,7 +601,7 @@
                 <button class="btn btn-teal" id="btn-send-auto-email" style="flex:1;" data-i18n="btnSendNow">Envoyer Maintenant</button>
               </div>
               <p id="email-delivery-note" style="font-size:12px; color:var(--text-muted); margin-top:2px;">
-                L'envoi automatique expédie le bulletin directement vers votre boîte Gmail via FormSubmit dès qu'une alerte correspond à vos mots-clés.
+                L'envoi automatique quotidien 24h/24 est assuré par <strong>GitHub Actions (veille_bot.py)</strong> directement vers votre boîte Gmail. Le bouton ci-dessus prépare aussi un envoi immédiat via votre messagerie.
               </p>
               <div id="email-status-box" style="display:none; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:600; margin-top:6px;"></div>
             </div>
@@ -1542,7 +616,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: SOURCES ==================== -->
       <section class="view-section" id="view-sources">
         <div class="card">
           <div class="card-header">
@@ -1552,7 +625,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 4: AJOUTER / MODIFIER UNE VEILLE ==================== -->
       <section class="view-section" id="view-add-item">
         <div class="card">
           <div class="card-header">
@@ -1595,7 +667,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW CGI: ASSISTANT CGI (2007-2026) ==================== -->
       <section class="view-section" id="view-assistant-cgi">
         <div class="cgi-hero">
           <div class="cgi-hero-top">
@@ -1628,22 +699,10 @@
         </div>
 
         <div class="cgi-stats-bar" id="cgi-stats-bar" style="display:none;">
-          <div class="cgi-stat-box teal">
-            <span class="label">Années CGI trouvées</span>
-            <span class="val" id="cgi-stat-years">0 / 20</span>
-          </div>
-          <div class="cgi-stat-box indigo">
-            <span class="label">Occurrences totales</span>
-            <span class="val" id="cgi-stat-hits">0</span>
-          </div>
-          <div class="cgi-stat-box amber">
-            <span class="label">Modifications détectées</span>
-            <span class="val" id="cgi-stat-changes">0</span>
-          </div>
-          <div class="cgi-stat-box">
-            <span class="label">Période analysée</span>
-            <span class="val" id="cgi-stat-range" style="font-size:18px;">—</span>
-          </div>
+          <div class="cgi-stat-box teal"><span class="label">Années CGI trouvées</span><span class="val" id="cgi-stat-years">0 / 20</span></div>
+          <div class="cgi-stat-box indigo"><span class="label">Occurrences totales</span><span class="val" id="cgi-stat-hits">0</span></div>
+          <div class="cgi-stat-box amber"><span class="label">Modifications détectées</span><span class="val" id="cgi-stat-changes">0</span></div>
+          <div class="cgi-stat-box"><span class="label">Période analysée</span><span class="val" id="cgi-stat-range" style="font-size:18px;">—</span></div>
         </div>
 
         <div class="cgi-filter-row" id="cgi-filter-row" style="display:none;">
@@ -1667,7 +726,6 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 5: README.MD ==================== -->
       <section class="view-section" id="view-readme">
         <div class="card">
           <div class="card-header">
@@ -1681,23 +739,23 @@
 
             <h3>2. Fonctionnalités Implémentées</h3>
             <ul>
-              <li><strong>Persistance automatique (localStorage) :</strong> Tous vos articles, mots-clés, favoris, statuts lus/non lus et paramètres email restent enregistrés après actualisation.</li>
+              <li><strong>Persistance automatique (localStorage) :</strong> Tous vos articles, mots-clés et paramètres email restent enregistrés après actualisation.</li>
               <li><strong>Multilingue FR / AR (RTL) / EN :</strong> Basculement instantané de la langue et de la direction de l'interface.</li>
-              <li><strong>Scan RSS automatique :</strong> Le bouton « Actualiser le Scan (RSS) » interroge les flux RSS publics via <code>api.rss2json.com</code> pour récupérer les derniers articles et détecter vos mots-clés.</li>
-              <li><strong>Gestion complète du flux :</strong> Marquer comme lu/non lu, Favoris, Filtre par date (7j / 30j), Modifier et Supprimer un article.</li>
+              <li><strong>Veille Officielle Automatisée (GitHub Actions) :</strong> Le bot Python <code>veille_bot.py</code> s'exécute chaque jour et envoie automatiquement les alertes officielles (DGI, SGG, Finances, Medias24, L'Économiste) par email.</li>
+              <li><strong>Assistant CGI (2007–2026) :</strong> Recherche instantanée dans les 20 éditions JSON du CGI avec génération de rapports comparatifs.</li>
             </ul>
 
-            <h3>3. Script Backend Python (Envoi réel SMTP optionnel)</h3>
+            <h3>3. Script Backend Python (Envoi réel SMTP via GitHub Actions)</h3>
             <div class="code-snippet">import smtplib
 from email.mime.text import MIMEText
 
 def envoyer_alerte_email(destinataire, sujet, contenu_html):
     msg = MIMEText(contenu_html, 'html', 'utf-8')
     msg['Subject'] = sujet
-    msg['From'] = "veille.fiscale.maroc@gmail.com"
+    msg['From'] = "estsalebachlor@gmail.com"
     msg['To'] = destinataire
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
-        server.login("veille.fiscale.maroc@gmail.com", "APP_PASSWORD_GOOGLE")
+        server.login("estsalebachlor@gmail.com", "APP_PASSWORD_GOOGLE")
         server.send_message(msg)</div>
           </div>
         </div>
@@ -1708,7 +766,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
   <div id="toast"></div>
 
   <script>
-    // ==================== CONFIGURATION ÉTUDIANT ====================
     const APP_CONFIG = {
       PASSWORD: "karim2026",
       STUDENT_NAME: "KARIM BEN MALEK",
@@ -1717,7 +774,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       AVATAR_BASE64: "data:image/jpeg;base64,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"
     };
 
-    // ==================== I18N (FR / AR / EN) ====================
     const I18N = {
       fr: {
         lockBadge: "ESPACE ÉTUDIANT SÉCURISÉ",
@@ -1740,8 +796,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         kpiTotalSub: "Sources réglementaires & presse",
         kpiAlertsLabel: "Alertes Mots-Clés Actives",
         kpiAlertsSub: "Correspondances détectées",
-        kpiFavLabel: "Favoris / Non lus",
-        kpiFavSub: "Suivi de lecture (localStorage)",
         kpiSourcesLabel: "Sources Connectées",
         kpiEmailLabel: "Notification Email",
         configured: "Configurée",
@@ -1751,9 +805,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         optPresse: "Veille Presse & Économie",
         optAllSources: "Toutes les sources",
         optAllStatus: "Tous les statuts",
-        optUnread: "Non lus",
-        optRead: "Lus",
-        optFav: "Favoris",
         optAlert: "Alertes uniquement",
         optAllDates: "Toutes les dates",
         opt7Days: "7 derniers jours",
@@ -1780,9 +831,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         lblSummary: "Résumé & Impact pour l'entreprise",
         btnPublish: "Publier dans le flux & Vérifier les alertes",
         btnUpdate: "Enregistrer les modifications",
-        markRead: "Marquer lu",
-        markUnread: "Non lu",
-        fav: "Favori",
         edit: "Modifier",
         del: "Supprimer",
         openSource: "Consulter la source ↗"
@@ -1808,8 +856,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         kpiTotalSub: "مصادر قانونية وصحفية",
         kpiAlertsLabel: "التنبيهات النشطة",
         kpiAlertsSub: "تطابق الكلمات المفتاحية",
-        kpiFavLabel: "المفضلة / غير مقروء",
-        kpiFavSub: "حفظ محلي (localStorage)",
         kpiSourcesLabel: "المصادر المرتبطة",
         kpiEmailLabel: "إشعار البريد الإلكتروني",
         configured: "مفعّل",
@@ -1819,9 +865,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         optPresse: "يقظة صحفية واقتصادية",
         optAllSources: "جميع المصادر",
         optAllStatus: "جميع الحالات",
-        optUnread: "غير مقروء",
-        optRead: "مقروء",
-        optFav: "المفضلة",
         optAlert: "التنبيهات فقط",
         optAllDates: "جميع التواريخ",
         opt7Days: "آخر 7 أيام",
@@ -1848,9 +891,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         lblSummary: "ملخص وتأثير المستجد على المقاولة",
         btnPublish: "نشر وفحص التنبيهات",
         btnUpdate: "حفظ التعديلات",
-        markRead: "تحديد كمقروء",
-        markUnread: "غير مقروء",
-        fav: "مفضلة",
         edit: "تعديل",
         del: "حذف",
         openSource: "فتح المصدر ↗"
@@ -1876,8 +916,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         kpiTotalSub: "Regulatory & press sources",
         kpiAlertsLabel: "Active Keyword Alerts",
         kpiAlertsSub: "Detected matches",
-        kpiFavLabel: "Favorites / Unread",
-        kpiFavSub: "Reading tracker (localStorage)",
         kpiSourcesLabel: "Connected Sources",
         kpiEmailLabel: "Email Notification",
         configured: "Configured",
@@ -1887,9 +925,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         optPresse: "Press & Economic Watch",
         optAllSources: "All sources",
         optAllStatus: "All statuses",
-        optUnread: "Unread",
-        optRead: "Read",
-        optFav: "Favorites",
         optAlert: "Alerts only",
         optAllDates: "All dates",
         opt7Days: "Last 7 days",
@@ -1916,9 +951,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         lblSummary: "Summary & Business Impact",
         btnPublish: "Publish & Check Alerts",
         btnUpdate: "Save Changes",
-        markRead: "Mark read",
-        markUnread: "Unread",
-        fav: "Favorite",
         edit: "Edit",
         del: "Delete",
         openSource: "Open source ↗"
@@ -1953,7 +985,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       renderEmailPreview();
     }
 
-    // ==================== DONNÉES INITIALES (SOURCES MAROCAINES) ====================
     const SOURCES_DATA = [
       { id: "SGG", name: "Secrétariat Général du Gouvernement (SGG)", url: "https://www.sgg.gov.ma", category: "JURIDIQUE", desc: "Bulletin Officiel, textes législatifs et réglementaires." },
       { id: "DGI", name: "Direction Générale des Impôts (DGI / CGI)", url: "https://www.tax.gov.ma", category: "JURIDIQUE", desc: "Code Général des Impôts (CGI), notes circulaires et téléservices." },
@@ -1969,139 +1000,18 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     ];
 
     const DEFAULT_ITEMS = [
-      {
-        id: 1,
-        title: "Loi de Finances 2026 : Réaménagement du barème de l'Impôt sur les Sociétés (IS) et convergence vers les taux cibles",
-        category: "JURIDIQUE",
-        sourceId: "DGI",
-        date: "12 Déc 2026",
-        timestamp: new Date("2026-12-12").getTime(),
-        summary: "Poursuite de la réforme progressive des taux de l'IS prévue par le CGI 2026 avec encadrement des avantages fiscaux et clarification des acomptes provisionnels.",
-        keywords: ["Loi de finances", "IS", "CGI 2026", "impôt", "entreprise"],
-        url: "https://www.tax.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 2,
-        title: "Bulletin Officiel (SGG) : Renforcement des sanctions contre la fraude fiscale et la facturation fictive",
-        category: "JURIDIQUE",
-        sourceId: "SGG",
-        date: "10 Déc 2026",
-        timestamp: new Date("2026-12-10").getTime(),
-        summary: "Publication des nouvelles dispositions pénales et fiscales sanctionnant l'émission de factures fictives et le défaut de présentation de la comptabilité informatisée.",
-        keywords: ["fraude fiscale", "SGG", "sanctions", "contrôle fiscal", "impôt"],
-        url: "https://www.sgg.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 3,
-        title: "TVA & Auto-liquidation : Nouvelles obligations déclaratives des entreprises marocaines",
-        category: "JURIDIQUE",
-        sourceId: "LF",
-        date: "08 Déc 2026",
-        timestamp: new Date("2026-12-08").getTime(),
-        summary: "Extension du mécanisme d'auto-liquidation de la TVA et harmonisation des taux applicables aux prestations de services et biens d'équipement.",
-        keywords: ["TVA", "taxe", "Loi de finances", "entreprise"],
-        url: "https://www.finances.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 4,
-        title: "Jurisprudence fiscale : Arrêt de la Cour de Cassation sur la charge de la preuve lors d'une vérification de comptabilité",
-        category: "JURIDIQUE",
-        sourceId: "JURIS",
-        date: "05 Déc 2026",
-        timestamp: new Date("2026-12-05").getTime(),
-        summary: "La Cour précise les conditions de rejet de comptabilité par l'administration fiscale et les droits de défense du contribuable devant la CNRF.",
-        keywords: ["jurisprudence", "contrôle fiscal", "CNRF", "comptabilité"],
-        url: "https://jurisprudence.justice.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 5,
-        title: "Office des Changes : Mise à jour de l'IGOC concernant les règlements des importations et prestations étrangères",
-        category: "JURIDIQUE",
-        sourceId: "OC",
-        date: "03 Déc 2026",
-        timestamp: new Date("2026-12-03").getTime(),
-        summary: "Assouplissement des plafonds de transfert pour les services numériques et clarification des justificatifs exigés aux entreprises importatrices.",
-        keywords: ["Office des changes", "IGOC", "entreprise", "devises"],
-        url: "https://www.oc.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 6,
-        title: "CNSS : Généralisation de la déclaration dématérialisée et contrôle des assiettes de cotisations sociales",
-        category: "JURIDIQUE",
-        sourceId: "CNSS",
-        date: "01 Déc 2026",
-        timestamp: new Date("2026-12-01").getTime(),
-        summary: "Rappel aux employeurs sur l'alignement entre l'assiette de l'IR salarial et l'assiette des cotisations sociales CNSS / AMO.",
-        keywords: ["CNSS", "droit du travail", "cotisations", "IR"],
-        url: "https://www.cnss.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 7,
-        title: "L'Économiste : Contrôle fiscal 2026 — Comment la DGI utilise le croisement de données (Data Mining) pour détecter la fraude",
-        category: "PRESSE",
-        sourceId: "ECONOMISTE",
-        date: "13 Déc 2026",
-        timestamp: new Date("2026-12-13").getTime(),
-        summary: "Analyse approfondie des nouveaux outils numériques de la DGI permettant le recoupement automatique des déclarations TVA, IS et douanières.",
-        keywords: ["fraude fiscale", "DGI", "contrôle fiscal", "TVA", "impôt"],
-        url: "https://www.leconomiste.com",
-        read: false,
-        fav: false
-      },
-      {
-        id: 8,
-        title: "Medias24 : Fiscalité locale — Réforme de la Taxe Professionnelle et de la Taxe de Services Communaux",
-        category: "PRESSE",
-        sourceId: "MEDIAS24",
-        date: "11 Déc 2026",
-        timestamp: new Date("2026-12-11").getTime(),
-        summary: "Les opérateurs économiques attendent la simplification du recouvrement des taxes locales gérées par la TGR.",
-        keywords: ["fiscalité locale", "taxe", "TGR", "entreprise"],
-        url: "https://www.medias24.com",
-        read: false,
-        fav: false
-      },
-      {
-        id: 9,
-        title: "CNRF : Augmentation des recours relatifs à la réintégration des charges non justifiées",
-        category: "JURIDIQUE",
-        sourceId: "CNRF",
-        date: "29 Nov 2026",
-        timestamp: new Date("2026-11-29").getTime(),
-        summary: "Synthèse des principales positions de la Commission Nationale du Recours Fiscal sur la déductibilité fiscale des frais généraux et provisions.",
-        keywords: ["CNRF", "IS", "charges déductibles", "impôt"],
-        url: "https://www.finances.gov.ma",
-        read: false,
-        fav: false
-      },
-      {
-        id: 10,
-        title: "Droit de la consommation & E-commerce : Nouvelles règles d'affichage des prix TTC et de facturation électronique",
-        category: "JURIDIQUE",
-        sourceId: "SGG",
-        date: "25 Nov 2026",
-        timestamp: new Date("2026-11-25").getTime(),
-        summary: "Protection renforcée du consommateur marocain et obligation de transparence fiscale pour les plateformes commerciales.",
-        keywords: ["droit de la consommation", "TVA", "entreprise", "SGG"],
-        url: "https://www.sgg.gov.ma",
-        read: false,
-        fav: false
-      }
+      { id: 1, title: "Loi de Finances 2026 : Réaménagement du barème de l'Impôt sur les Sociétés (IS) et convergence vers les taux cibles", category: "JURIDIQUE", sourceId: "DGI", date: "12 Déc 2026", timestamp: new Date("2026-12-12").getTime(), summary: "Poursuite de la réforme progressive des taux de l'IS prévue par le CGI 2026 avec encadrement des avantages fiscaux et clarification des acomptes provisionnels.", keywords: ["Loi de finances", "IS", "CGI 2026", "impôt", "entreprise"], url: "https://www.tax.gov.ma", read: false, fav: false },
+      { id: 2, title: "Bulletin Officiel (SGG) : Renforcement des sanctions contre la fraude fiscale et la facturation fictive", category: "JURIDIQUE", sourceId: "SGG", date: "10 Déc 2026", timestamp: new Date("2026-12-10").getTime(), summary: "Publication des nouvelles dispositions pénales et fiscales sanctionnant l'émission de factures fictives et le défaut de présentation de la comptabilité informatisée.", keywords: ["fraude fiscale", "SGG", "sanctions", "contrôle fiscal", "impôt"], url: "https://www.sgg.gov.ma", read: false, fav: false },
+      { id: 3, title: "TVA & Auto-liquidation : Nouvelles obligations déclaratives des entreprises marocaines", category: "JURIDIQUE", sourceId: "LF", date: "08 Déc 2026", timestamp: new Date("2026-12-08").getTime(), summary: "Extension du mécanisme d'auto-liquidation de la TVA et harmonisation des taux applicables aux prestations de services et biens d'équipement.", keywords: ["TVA", "taxe", "Loi de finances", "entreprise"], url: "https://www.finances.gov.ma", read: false, fav: false },
+      { id: 4, title: "Jurisprudence fiscale : Arrêt de la Cour de Cassation sur la charge de la preuve lors d'une vérification de comptabilité", category: "JURIDIQUE", sourceId: "JURIS", date: "05 Déc 2026", timestamp: new Date("2026-12-05").getTime(), summary: "La Cour précise les conditions de rejet de comptabilité par l'administration fiscale et les droits de défense du contribuable devant la CNRF.", keywords: ["jurisprudence", "contrôle fiscal", "CNRF", "comptabilité"], url: "https://jurisprudence.justice.gov.ma", read: false, fav: false },
+      { id: 5, title: "Office des Changes : Mise à jour de l'IGOC concernant les règlements des importations et prestations étrangères", category: "JURIDIQUE", sourceId: "OC", date: "03 Déc 2026", timestamp: new Date("2026-12-03").getTime(), summary: "Assouplissement des plafonds de transfert pour les services numériques et clarification des justificatifs exigés aux entreprises importatrices.", keywords: ["Office des changes", "IGOC", "entreprise", "devises"], url: "https://www.oc.gov.ma", read: false, fav: false },
+      { id: 6, title: "CNSS : Généralisation de la déclaration dématérialisée et contrôle des assiettes de cotisations sociales", category: "JURIDIQUE", sourceId: "CNSS", date: "01 Déc 2026", timestamp: new Date("2026-12-01").getTime(), summary: "Rappel aux employeurs sur l'alignement entre l'assiette de l'IR salarial et l'assiette des cotisations sociales CNSS / AMO.", keywords: ["CNSS", "droit du travail", "cotisations", "IR"], url: "https://www.cnss.ma", read: false, fav: false },
+      { id: 7, title: "L'Économiste : Contrôle fiscal 2026 — Comment la DGI utilise le croisement de données (Data Mining) pour détecter la fraude", category: "PRESSE", sourceId: "ECONOMISTE", date: "13 Déc 2026", timestamp: new Date("2026-12-13").getTime(), summary: "Analyse approfondie des nouveaux outils numériques de la DGI permettant le recoupement automatique des déclarations TVA, IS et douanières.", keywords: ["fraude fiscale", "DGI", "contrôle fiscal", "TVA", "impôt"], url: "https://www.leconomiste.com", read: false, fav: false },
+      { id: 8, title: "Medias24 : Fiscalité locale — Réforme de la Taxe Professionnelle et de la Taxe de Services Communaux", category: "PRESSE", sourceId: "MEDIAS24", date: "11 Déc 2026", timestamp: new Date("2026-12-11").getTime(), summary: "Les opérateurs économiques attendent la simplification du recouvrement des taxes locales gérées par la TGR.", keywords: ["fiscalité locale", "taxe", "TGR", "entreprise"], url: "https://www.medias24.com", read: false, fav: false },
+      { id: 9, title: "CNRF : Augmentation des recours relatifs à la réintégration des charges non justifiées", category: "JURIDIQUE", sourceId: "CNRF", date: "29 Nov 2026", timestamp: new Date("2026-11-29").getTime(), summary: "Synthèse des principales positions de la Commission Nationale du Recours Fiscal sur la déductibilité fiscale des frais généraux et provisions.", keywords: ["CNRF", "IS", "charges déductibles", "impôt"], url: "https://www.finances.gov.ma", read: false, fav: false },
+      { id: 10, title: "Droit de la consommation & E-commerce : Nouvelles règles d'affichage des prix TTC et de facturation électronique", category: "JURIDIQUE", sourceId: "SGG", date: "25 Nov 2026", timestamp: new Date("2026-11-25").getTime(), summary: "Protection renforcée du consommateur marocain et obligation de transparence fiscale pour les plateformes commerciales.", keywords: ["droit de la consommation", "TVA", "entreprise", "SGG"], url: "https://www.sgg.gov.ma", read: false, fav: false }
     ];
 
-    // ==================== PERSISTANCE (localStorage) ====================
     function loadState(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -2127,7 +1037,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     let ALERT_EMAIL = localStorage.getItem("vf_email_v2") || "karimbenmalek370@gmail.com";
     let ALERT_FREQ = localStorage.getItem("vf_freq_v2") || "En temps réel (dès détection)";
 
-    // ==================== INITIALISATION IDENTITÉ ====================
     function initStudentIdentity() {
       document.getElementById("lock-student-name").textContent = APP_CONFIG.STUDENT_NAME;
       document.getElementById("lock-student-meta").textContent = `Filière : ${APP_CONFIG.STUDENT_FILIERE} • Année : ${APP_CONFIG.ACADEMIC_YEAR}`;
@@ -2148,19 +1057,15 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
     }
 
-    // ==================== DARK MODE ====================
     const darkBtn = document.getElementById("btn-dark-mode");
     function setDarkMode(enabled) {
       document.body.classList.toggle("dark-mode", enabled);
       darkBtn.textContent = enabled ? "Light" : "Dark";
       localStorage.setItem("vf_dark", enabled ? "1" : "0");
     }
-    darkBtn.addEventListener("click", () => {
-      setDarkMode(!document.body.classList.contains("dark-mode"));
-    });
+    darkBtn.addEventListener("click", () => setDarkMode(!document.body.classList.contains("dark-mode")));
     if (localStorage.getItem("vf_dark") === "1") setDarkMode(true);
 
-    // ==================== LOCK SCREEN LOGIC ====================
     const loginForm = document.getElementById("login-form");
     const pwdInput = document.getElementById("pwd-input");
     const togglePwdBtn = document.getElementById("toggle-pwd-btn");
@@ -2184,7 +1089,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       }
     });
 
-    // ==================== TOAST NOTIFICATION ====================
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
@@ -2192,10 +1096,8 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    // ==================== NAVIGATION ====================
     const navButtons = document.querySelectorAll(".nav-item");
     const viewSections = document.querySelectorAll(".view-section");
-
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         navButtons.forEach((b) => b.classList.remove("active"));
@@ -2206,7 +1108,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
     });
 
-    // ==================== HELPERS & MATCHING ALERTES ====================
     function getSourceObj(sourceId) {
       return SOURCES_DATA.find((s) => s.id === sourceId) || { name: sourceId, url: "#" };
     }
@@ -2216,7 +1117,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       return ALERT_KEYWORDS.filter((kw) => haystack.includes(kw.toLowerCase()));
     }
 
-    // ==================== RENDER FUNCTIONS ====================
     function populateSourceSelects() {
       const filterSelect = document.getElementById("source-filter");
       const addSelect = document.getElementById("item-source");
@@ -2288,7 +1188,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         const isAlert = matches.length > 0;
 
         const div = document.createElement("article");
-        div.className = `feed-item ${isAlert ? "alert-match" : ""} `;
+        div.className = `feed-item ${isAlert ? "alert-match" : ""}`;
         div.innerHTML = `
           <div class="feed-top">
             <div class="badges">
@@ -2317,7 +1217,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
     }
 
-    // Event delegation for feed actions (read, fav, edit, delete)
     document.getElementById("feed-list").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
@@ -2326,15 +1225,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       const item = VEILLE_ITEMS.find((x) => x.id === id);
       if (!item) return;
 
-      if (action === "read") {
-        item.read = !item.read;
-        saveState();
-        renderFeed();
-      } else if (action === "fav") {
-        item.fav = !item.fav;
-        saveState();
-        renderFeed();
-      } else if (action === "delete") {
+      if (action === "delete") {
         if (confirm("Supprimer cet élément du flux ?")) {
           VEILLE_ITEMS = VEILLE_ITEMS.filter((x) => x.id !== id);
           saveState();
@@ -2440,7 +1331,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
 
       previewBox.innerHTML = `
         <div class="email-header">
-          <strong>${isAr ? "من:" : "De :"}</strong> VeilleFiscale Maroc &lt;alertes@veillefiscale.ma&gt;<br/>
+          <strong>${isAr ? "من:" : "De :"}</strong> VeilleFiscale Maroc &lt;estsalebachlor@gmail.com&gt;<br/>
           <strong>${isAr ? "إلى:" : "À :"}</strong> ${ALERT_EMAIL}<br/>
           <strong>${isAr ? "الموضوع:" : "Objet :"}</strong> [${isAr ? "تنبيه اليقظة الجبائية" : "Alerte Veille Fiscale"}] ${kwKeys.length} ${isAr ? "مواضيع مراقبة" : "sujets surveillés"} (${ALERT_KEYWORDS.join(" + ")})
         </div>
@@ -2448,12 +1339,11 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
           <p style="margin-bottom:10px;">${isAr ? "مرحباً" : "Bonjour"} <strong>${APP_CONFIG.STUDENT_NAME}</strong> (${APP_CONFIG.STUDENT_FILIERE} — ${APP_CONFIG.ACADEMIC_YEAR}),</p>
           <p style="margin-bottom:12px;">${isAr ? "فيما يلي أحدث المستجدات الجبائية والقانونية مصنفة حسب كل كلمة مفتاحية:" : "Voici les dernières nouveautés fiscales et juridiques regroupées par mot-clé surveillé :"}</p>
           ${bodyHtml}
-          <p style="font-size:12px; color:var(--text-muted);">${isAr ? "تم التوليد تلقائياً عبر منصة اليقظة الجبائية المغرب." : "Généré automatiquement par la plateforme VeilleFiscale Maroc."}</p>
+          <p style="font-size:12px; color:var(--text-muted);">${isAr ? "تم التوليد تلقائياً عبر منصة اليقظة الجبائية المغرب." : "Généré automatiquement par la plateforme VeilleFiscale Maroc (GitHub Actions + Python)."}</p>
         </div>
       `;
     }
 
-    // ==================== SCAN RSS AUTOMATIQUE ====================
     async function scanRssFeeds() {
       const btn = document.getElementById("btn-scan-now");
       const originalText = btn.textContent;
@@ -2512,7 +1402,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       }
     }
 
-    // ==================== EVENT LISTENERS ====================
     document.getElementById("lang-select").addEventListener("change", (e) => applyLanguage(e.target.value));
     document.getElementById("search-input").addEventListener("input", renderFeed);
     document.getElementById("category-filter").addEventListener("change", renderFeed);
@@ -2528,7 +1417,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       document.getElementById("date-filter").value = "ALL";
       renderSources();
       if (document.getElementById("readme-content") && typeof README_HTML !== "undefined") {
-        document.getElementById("readme-content").innerHTML = lang === "ar" ? README_HTML.ar : README_HTML.fr;
+        document.getElementById("readme-content").innerHTML = CURRENT_LANG === "ar" ? README_HTML.ar : README_HTML.fr;
       }
       renderFeed();
       renderEmailPreview();
@@ -2548,6 +1437,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       }
     });
 
+    // ==================== ENVOI EMAIL (SANS FORMSUBMIT BLOQUÉ) ====================
     async function sendAutomaticEmail(targetEmail, customSubject, customBody) {
       const groups = getGroupedMatchesByKeyword();
       const kwKeys = Object.keys(groups);
@@ -2571,63 +1461,17 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
       const message = customBody || lines.join("\n");
 
- const statusBox = document.getElementById("email-status-box");
-      const showStatus = (msg, bg, color, border) => {
-        if (!statusBox) return;
+      const statusBox = document.getElementById("email-status-box");
+      if (statusBox) {
         statusBox.style.display = "block";
-        statusBox.style.background = bg;
-        statusBox.style.color = color;
-        statusBox.style.border = `1px solid ${border}`;
-        statusBox.textContent = msg;
-      };
-
-      showStatus("⏳ Envoi en cours vers FormSubmit...", "#E0F2FE", "#0369A1", "#BAE6FD");
-
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: subject,
-            _template: "box",
-            _captcha: "false",
-            Etudiant: `${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE})`,
-            Mots_Cles: ALERT_KEYWORDS.join(", "),
-            Frequence: ALERT_FREQ,
-            Bulletin_Veille: message
-          })
-        });
-
-        const rawText = await res.text();
-        let data = {};
-        try { data = JSON.parse(rawText); } catch {}
-
-        if (res.status === 524 || res.status >= 500) {
-          showStatus(
-            `⚠️ Serveur FormSubmit temporairement saturé (HTTP ${res.status}). Réessayez dans 2 minutes.`,
-            "#FEF3C7", "#B45309", "#FCD34D"
-          );
-          return;
-        }
-
-        if (res.ok && (data.success === "true" || data.success === true)) {
-          showStatus(
-            `✅ Email envoyé avec succès à ${targetEmail} ! (Vérifiez Boîte de réception ou Spam)`,
-            "#DCFCE7", "#15803D", "#86EFAC"
-          );
-        } else {
-          const serverMsg = data.message || `Réponse serveur (HTTP ${res.status})`;
-          showStatus(
-            `⚠️ Action requise : ${serverMsg}`,
-            "#FEF3C7", "#B45309", "#FCD34D"
-          );
-        }
-      } catch (err) {
-        showStatus(
-          "❌ Connexion impossible à FormSubmit (hors-ligne, bloqueur de pub ou serveur down).",
-          "#FEE2E2", "#B91C1C", "#FCA5A5"
-        );
+        statusBox.style.background = "#DCFCE7";
+        statusBox.style.color = "#15803D";
+        statusBox.style.border = "1px solid #86EFAC";
+        statusBox.innerHTML = `✅ Bulletin prêt ! Ouverture de votre messagerie vers <strong>${targetEmail}</strong>. (Les alertes automatiques 24h/24 sont gérées par <strong>GitHub Actions / veille_bot.py</strong>).`;
       }
+
+      const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      window.location.href = mailtoUrl;
     }
 
     document.getElementById("btn-save-email").addEventListener("click", () => {
@@ -2643,7 +1487,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       ALERT_EMAIL = document.getElementById("alert-email-input").value.trim() || ALERT_EMAIL;
       saveState();
       renderEmailPreview();
-      showToast(`Envoi automatique en cours vers ${ALERT_EMAIL}...`);
       await sendAutomaticEmail(ALERT_EMAIL);
     });
 
@@ -2694,7 +1537,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
 
         const matches = getMatchingKeywords(newItem);
         if (matches.length > 0) {
-          showToast(`Alerte (${matches.join(", ")}) détectée ! Envoi vers ${ALERT_EMAIL}...`);
+          showToast(`Alerte (${matches.join(", ")}) détectée !`);
           sendAutomaticEmail(
             ALERT_EMAIL,
             `[Alerte Immédiate VeilleFiscale] ${newItem.title}`,
@@ -2715,8 +1558,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       });
     });
 
-    
-    // ==================== DICTIONNAIRE ARABE COMPLET (ARTICLES, SOURCES, README) ====================
     const SOURCES_AR = {
       SGG: { name: "الأمانة العامة للحكومة (SGG)", desc: "الجريدة الرسمية، النصوص التشريعية والتنظيمية." },
       DGI: { name: "المديرية العامة للضرائب (DGI / CGI)", desc: "المدونة العامة للضرائب، المذكرات الدورية والخدمات الإلكترونية." },
@@ -2732,46 +1573,16 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     };
 
     const ITEMS_AR = {
-      1: {
-        title: "قانون المالية 2026: تعديل سلم الضريبة على الشركات (IS) والانتقال نحو النسب المستهدفة",
-        summary: "مواصلة الإصلاح التدريجي لأسعار الضريبة على الشركات المنصوص عليه في المدونة العامة للضرائب 2026 مع تأطير الامتيازات الجبائية وتوضيح الأقساط الاحتياطية."
-      },
-      2: {
-        title: "الجريدة الرسمية (SGG): تشديد العقوبات ضد الغش الضريبي والفوترة الوهمية",
-        summary: "نشر المقتضيات الجنائية والجبائية الجديدة التي تعاقب على إصدار فواتير وهمية وعدم تقديم المحاسبة المعلوماتية."
-      },
-      3: {
-        title: "الضريبة على القيمة المضافة (TVA) والتصفية الذاتية: التزامات تصريحية جديدة للمقاولات المغربية",
-        summary: "توسيع آلية التصفية الذاتية للضريبة على القيمة المضافة وملاءمة النسب المطبقة على تقديم الخدمات والسلع التجهيزية."
-      },
-      4: {
-        title: "الاجتهاد القضائي الجبائي: قرار محكمة النقض حول عبء الإثبات أثناء فحص المحاسبة",
-        summary: "توضح المحكمة شروط رفض المحاسبة من طرف إدارة الضرائب وحقوق دفاع الملزم أمام اللجنة الوطنية للطعون الضريبية (CNRF)."
-      },
-      5: {
-        title: "مكتب الصرف: تحديث التعليمات العامة (IGOC) بخصوص أداءات الواردات والخدمات الأجنبية",
-        summary: "تخفيف أسقف التحويل للخدمات الرقمية وتوضيح الوثائق التبريرية المطلوبة من المقاولات المستوردة."
-      },
-      6: {
-        title: "الضمان الاجتماعي (CNSS): تعميم التصريح الإلكتروني ومراقبة أساس الاشتراكات الاجتماعية",
-        summary: "تذكير المشغلين بضرورة التوافق بين أساس الضريبة على الدخل للأجراء وأساس الاشتراكات الاجتماعية (CNSS / AMO)."
-      },
-      7: {
-        title: "الإيكونوميست: المراقبة الجبائية 2026 — كيف تستعمل المديرية العامة للضرائب تقاطع البيانات لاكتشاف الغش",
-        summary: "تحليل معمق للأدوات الرقمية الجديدة للمديرية العامة للضرائب التي تمكّن من المقارنة التلقائية لتصريحات TVA و IS والجمارك."
-      },
-      8: {
-        title: "ميديا 24: الجبايات المحلية — إصلاح الرسم المهني ورسم الخدمات الجماعية",
-        summary: "ينتظر الفاعلون الاقتصاديون تبسيط تحصيل الضرائب المحلية التي تديرها الخزينة العامة للمملكة (TGR)."
-      },
-      9: {
-        title: "اللجنة الوطنية للطعون (CNRF): ارتفاع الطعون المتعلقة بإعادة إدماج التكاليف غير المبررة",
-        summary: "ملخص لأهم مواقف اللجنة الوطنية للنظر في الطعون الضريبية حول قابلية خصم المصاريف العامة والمؤونات."
-      },
-      10: {
-        title: "قانون حماية المستهلك والتجارة الإلكترونية: قواعد جديدة لإشهار الأسعار شاملة الضريبة والفوترة الإلكترونية",
-        summary: "تعزيز حماية المستهلك المغربي وإلزامية الشفافية الجبائية للمنصات التجارية."
-      }
+      1: { title: "قانون المالية 2026: تعديل سلم الضريبة على الشركات (IS) والانتقال نحو النسب المستهدفة", summary: "مواصلة الإصلاح التدريجي لأسعار الضريبة على الشركات المنصوص عليه في المدونة العامة للضرائب 2026 مع تأطير الامتيازات الجبائية وتوضيح الأقساط الاحتياطية." },
+      2: { title: "الجريدة الرسمية (SGG): تشديد العقوبات ضد الغش الضريبي والفوترة الوهمية", summary: "نشر المقتضيات الجنائية والجبائية الجديدة التي تعاقب على إصدار فواتير وهمية وعدم تقديم المحاسبة المعلوماتية." },
+      3: { title: "الضريبة على القيمة المضافة (TVA) والتصفية الذاتية: التزامات تصريحية جديدة للمقاولات المغربية", summary: "توسيع آلية التصفية الذاتية للضريبة على القيمة المضافة وملاءمة النسب المطبقة على تقديم الخدمات والسلع التجهيزية." },
+      4: { title: "الاجتهاد القضائي الجبائي: قرار محكمة النقض حول عبء الإثبات أثناء فحص المحاسبة", summary: "توضح المحكمة شروط رفض المحاسبة من طرف إدارة الضرائب وحقوق دفاع الملزم أمام اللجنة الوطنية للطعون الضريبية (CNRF)." },
+      5: { title: "مكتب الصرف: تحديث التعليمات العامة (IGOC) بخصوص أداءات الواردات والخدمات الأجنبية", summary: "تخفيف أسقف التحويل للخدمات الرقمية وتوضيح الوثائق التبريرية المطلوبة من المقاولات المستوردة." },
+      6: { title: "الضمان الاجتماعي (CNSS): تعميم التصريح الإلكتروني ومراقبة أساس الاشتراكات الاجتماعية", summary: "تذكير المشغلين بضرورة التوافق بين أساس الضريبة على الدخل للأجراء وأساس الاشتراكات الاجتماعية (CNSS / AMO)." },
+      7: { title: "الإيكونوميست: المراقبة الجبائية 2026 — كيف تستعمل المديرية العامة للضرائب تقاطع البيانات لاكتشاف الغش", summary: "تحليل معمق للأدوات الرقمية الجديدة للمديرية العامة للضرائب التي تمكّن من المقارنة التلقائية لتصريحات TVA و IS والجمارك." },
+      8: { title: "ميديا 24: الجبايات المحلية — إصلاح الرسم المهني ورسم الخدمات الجماعية", summary: "ينتظر الفاعلون الاقتصاديون تبسيط تحصيل الضرائب المحلية التي تديرها الخزينة العامة للمملكة (TGR)." },
+      9: { title: "اللجنة الوطنية للطعون (CNRF): ارتفاع الطعون المتعلقة بإعادة إدماج التكاليف غير المبررة", summary: "ملخص لأهم مواقف اللجنة الوطنية للنظر في الطعون الضريبية حول قابلية خصم المصاريف العامة والمؤونات." },
+      10: { title: "قانون حماية المستهلك والتجارة الإلكترونية: قواعد جديدة لإشهار الأسعار شاملة الضريبة والفوترة الإلكترونية", summary: "تعزيز حماية المستهلك المغربي وإلزامية الشفافية الجبائية للمنصات التجارية." }
     };
 
     const README_HTML = {
@@ -2784,7 +1595,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         <ul>
           <li><strong>الحفظ المحلي التلقائي:</strong> جميع المقالات والكلمات المفتاحية وإعدادات البريد الإلكتروني تبقى محفوظة.</li>
           <li><strong>ترجمة كاملة للعربية (RTL):</strong> تحويل فوري لجميع القوائم والأزرار والعناوين والملخصات ونشرة البريد الإلكتروني.</li>
-          <li><strong>تنبيهات متعددة الكلمات المفتاحية:</strong> إمكانية مراقبة عدة مواضيع في وقت واحد (مثل: impôt, IS, taux TVA) وتجميع المستجدات لكل موضوع في تقرير PDF ونشرة البريد الإلكتروني.</li>
+          <li><strong>تنبيهات تلقائية 24h/24 (GitHub Actions):</strong> البوت <code>veille_bot.py</code> يراقب المصادر الرسمية ويرسل الإيميلات تلقائياً كل يوم.</li>
         </ul>
       `
     };
@@ -2812,14 +1623,11 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
           const hay = `${it.title} ${it.summary} ${(it.keywords || []).join(" ")}`.toLowerCase();
           return hay.includes(kwLower);
         });
-        if (matched.length > 0) {
-          groups[kw] = matched;
-        }
+        if (matched.length > 0) groups[kw] = matched;
       });
       return groups;
     }
 
-    
     // ==================== ASSISTANT CGI (2007 - 2026) ====================
     const CGI_CACHE = {};
     let CGI_YEARS = [];
@@ -2832,9 +1640,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       const statusEl = document.getElementById("cgi-db-status");
       const loader = document.getElementById("cgi-loader");
       const bar = document.getElementById("cgi-loader-bar");
-      if (CGI_YEARS.length > 0 && Object.keys(CGI_CACHE).length === CGI_YEARS.length) {
-        return true;
-      }
+      if (CGI_YEARS.length > 0 && Object.keys(CGI_CACHE).length === CGI_YEARS.length) return true;
 
       try {
         loader.classList.add("active");
@@ -2849,15 +1655,10 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         const promises = CGI_YEARS.map(async (yr) => {
           if (!CGI_CACHE[yr]) {
             const res = await fetch(`data/cgi_${yr}.json`);
-            if (res.ok) {
-              CGI_CACHE[yr] = await res.json();
-            } else {
-              CGI_CACHE[yr] = [];
-            }
+            CGI_CACHE[yr] = res.ok ? await res.json() : [];
           }
           done++;
-          const pct = 10 + Math.round((done / CGI_YEARS.length) * 90);
-          bar.style.width = pct + "%";
+          bar.style.width = (10 + Math.round((done / CGI_YEARS.length) * 90)) + "%";
           statusEl.textContent = `⏳ Chargement CGI : ${done} / ${CGI_YEARS.length} années`;
         });
         await Promise.all(promises);
@@ -2874,11 +1675,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     }
 
     function escapeHtmlCgi(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function highlightTextCgi(text, query) {
@@ -2886,8 +1683,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       if (!query) return safe;
       const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       try {
-        const re = new RegExp(`(${escapedQ})`, "gi");
-        return safe.replace(re, '<mark class="cgi-hl">$1</mark>');
+        return safe.replace(new RegExp(`(${escapedQ})`, "gi"), '<mark class="cgi-hl">$1</mark>');
       } catch {
         return safe;
       }
@@ -2901,15 +1697,11 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       const q = (rawQuery || document.getElementById("cgi-search-input").value).trim();
       const container = document.getElementById("cgi-results-container");
       const btnRapport = document.getElementById("cgi-btn-rapport");
-
-      if (!q) {
-        showToast("Veuillez saisir un article ou un mot-clé (ex: Article 19).");
-        return;
-      }
+      if (!q) { showToast("Veuillez saisir un article ou un mot-clé (ex: Article 19)."); return; }
 
       const ok = await loadCgiDatabase();
       if (!ok) {
-        container.innerHTML = `<div class="cgi-empty-state"><h4>Impossible de charger les fichiers JSON</h4><p>Assurez-vous que cette page est ouverte via <strong>GitHub Pages</strong> (<code>https://estsalebachlor-bot.github.io/VeilleFiscale-Maroc-2026/</code>) et que le dossier <code>data/</code> est bien présent.</p></div>`;
+        container.innerHTML = `<div class="cgi-empty-state"><h4>Impossible de charger les fichiers JSON</h4><p>Assurez-vous que cette page est ouverte via <strong>GitHub Pages</strong> et que le dossier <code>data/</code> est bien présent.</p></div>`;
         return;
       }
 
@@ -2926,21 +1718,13 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         const list = CGI_CACHE[yr] || [];
         let matches = [];
         if (isExactArticle) {
-          // Prioriser la correspondance exacte (ex: "Article 19" sans matcher "Article 190")
           const exactRe = new RegExp("^" + qLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\b|[^0-9])", "i");
           matches = list.filter((a) => exactRe.test((a.article || "").trim()));
           if (matches.length === 0) {
-            matches = list.filter((a) =>
-              (a.article || "").toLowerCase().includes(qLower) ||
-              (a.texte || "").toLowerCase().includes(qLower)
-            );
+            matches = list.filter((a) => (a.article || "").toLowerCase().includes(qLower) || (a.texte || "").toLowerCase().includes(qLower));
           }
         } else {
-          matches = list.filter((a) =>
-            (a.article || "").toLowerCase().includes(qLower) ||
-            (a.texte || "").toLowerCase().includes(qLower) ||
-            (a.impot || "").toLowerCase().includes(qLower)
-          );
+          matches = list.filter((a) => (a.article || "").toLowerCase().includes(qLower) || (a.texte || "").toLowerCase().includes(qLower) || (a.impot || "").toLowerCase().includes(qLower));
         }
 
         if (matches.length > 0) {
@@ -2949,12 +1733,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
           if (isChanged) totalChanges++;
           prevSignature = sig;
           totalHits += matches.length;
-          results.push({
-            year: yr,
-            matches,
-            isChanged,
-            isFirst: results.length === 0
-          });
+          results.push({ year: yr, matches, isChanged, isFirst: results.length === 0 });
         }
       }
 
@@ -2964,10 +1743,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       document.getElementById("cgi-stat-years").textContent = `${results.length} / ${CGI_YEARS.length}`;
       document.getElementById("cgi-stat-hits").textContent = totalHits;
       document.getElementById("cgi-stat-changes").textContent = totalChanges;
-      document.getElementById("cgi-stat-range").textContent = results.length > 0
-        ? `${results[0].year} – ${results[results.length - 1].year}`
-        : "—";
-
+      document.getElementById("cgi-stat-range").textContent = results.length > 0 ? `${results[0].year} – ${results[results.length - 1].year}` : "—";
       btnRapport.disabled = results.length === 0;
       renderCgiResults();
     }
@@ -2975,17 +1751,13 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     function renderCgiResults() {
       const container = document.getElementById("cgi-results-container");
       if (CGI_LAST_RESULTS.length === 0) {
-        container.innerHTML = `<div class="cgi-empty-state"><h4>Aucun résultat trouvé pour « ${escapeHtmlCgi(CGI_LAST_QUERY)} »</h4><p>Essayez avec un autre terme comme <strong>Article 19</strong>, <strong>Article 73</strong>, <strong>Article 98</strong> ou <strong>cotisation minimale</strong>.</p></div>`;
+        container.innerHTML = `<div class="cgi-empty-state"><h4>Aucun résultat trouvé pour « ${escapeHtmlCgi(CGI_LAST_QUERY)} »</h4></div>`;
         return;
       }
 
       let displayList = CGI_LAST_RESULTS.slice();
-      if (CGI_MODE === "changed") {
-        displayList = displayList.filter((r) => r.isChanged || r.isFirst);
-      }
-      if (CGI_ORDER === "desc") {
-        displayList.reverse();
-      }
+      if (CGI_MODE === "changed") displayList = displayList.filter((r) => r.isChanged || r.isFirst);
+      if (CGI_ORDER === "desc") displayList.reverse();
 
       container.innerHTML = displayList.map((entry) => {
         const cardCls = entry.isChanged ? "cgi-year-card changed" : "cgi-year-card";
@@ -3005,10 +1777,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
           </div>
         `).join("");
 
-        const moreNote = entry.matches.length > 8
-          ? `<p style="font-size:12px; color:var(--text-muted); margin-top:8px;">+ ${entry.matches.length - 8} autres occurrences (toutes incluses dans le rapport téléchargeable).</p>`
-          : "";
-
         return `
           <div class="${cardCls}">
             <div class="cgi-year-header">
@@ -3019,122 +1787,36 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
               <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;">${entry.matches.length} résultat(s)</span>
             </div>
             ${articlesHtml}
-            ${moreNote}
           </div>
         `;
       }).join("");
     }
 
     function downloadCgiRapport() {
-      if (CGI_LAST_RESULTS.length === 0) {
-        showToast("Faites d'abord une recherche avant de télécharger le rapport.");
-        return;
-      }
-
+      if (CGI_LAST_RESULTS.length === 0) return;
       const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
       const totalHits = CGI_LAST_RESULTS.reduce((acc, r) => acc + r.matches.length, 0);
       const totalChanges = CGI_LAST_RESULTS.filter((r) => r.isChanged).length;
-
       const sectionsHtml = CGI_LAST_RESULTS.map((entry) => {
-        const badge = entry.isFirst
-          ? '<span style="background:#E0F2FE;color:#0369A1;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">Référence initiale</span>'
-          : entry.isChanged
-            ? '<span style="background:#FEF3C7;color:#B45309;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">Modification détectée</span>'
-            : '<span style="background:#DCFCE7;color:#15803D;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">Texte inchangé</span>';
-
-        const arts = entry.matches.map((a) => `
-          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-top:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="color:#0F3D5E;font-size:13.5px;">${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong>
-              <span style="background:#E0F2FE;color:#0369A1;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">${escapeHtmlCgi(a.impot || "CGI")}</span>
-            </div>
-            <div style="font-size:12.5px;line-height:1.65;color:#1E293B;white-space:pre-wrap;">${highlightTextCgi(a.texte, CGI_LAST_QUERY)}</div>
-          </div>
-        `).join("");
-
-        return `
-          <div style="border:1px solid #CBD5E1;border-left:5px solid ${entry.isChanged ? '#D97706' : '#0D9488'};border-radius:10px;padding:16px 18px;margin-bottom:16px;page-break-inside:avoid;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:8px;margin-bottom:8px;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span style="background:#0F3D5E;color:#FFF;font-weight:800;padding:4px 12px;border-radius:6px;font-size:14px;">CGI ${entry.year}</span>
-                ${badge}
-              </div>
-              <span style="font-size:12px;color:#64748B;">${entry.matches.length} occurrence(s)</span>
-            </div>
-            ${arts}
-          </div>
-        `;
+        const badge = entry.isFirst ? 'Référence initiale' : entry.isChanged ? 'Modification détectée' : 'Texte inchangé';
+        const arts = entry.matches.map((a) => `<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-top:8px;"><strong>${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong><div style="font-size:12.5px;line-height:1.65;white-space:pre-wrap;">${highlightTextCgi(a.texte, CGI_LAST_QUERY)}</div></div>`).join("");
+        return `<div style="border:1px solid #CBD5E1;border-left:5px solid ${entry.isChanged ? '#D97706' : '#0D9488'};border-radius:10px;padding:16px 18px;margin-bottom:16px;"><h3>CGI ${entry.year} — ${badge}</h3>${arts}</div>`;
       }).join("");
 
-      const reportHtml = `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <title>Rapport CGI (2007–2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</title>
-  <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 28px; color: #1E293B; background: #FFFFFF; }
-    .header { background: linear-gradient(135deg, #0F3D5E, #0D9488); color: #FFF; padding: 24px 28px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .header h1 { margin: 0 0 6px; font-size: 22px; }
-    .header p { margin: 0; font-size: 13px; color: #E0F2FE; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-    .kpi { background: #F4F7F9; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; }
-    .kpi span { font-size: 11px; color: #64748B; text-transform: uppercase; font-weight: 700; display: block; }
-    .kpi strong { font-size: 19px; color: #0F3D5E; }
-    mark.cgi-hl { background: #FEF08A; color: #0F172A; padding: 0 3px; border-radius: 3px; font-weight: 700; }
-    .no-print { text-align: right; margin-bottom: 14px; }
-    .btn-print { background: #0D9488; color: #FFF; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    @media print { .no-print { display: none; } body { padding: 12px; } }
-  </style>
-</head>
-<body>
-  <div class="no-print">
-    <button class="btn-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
-  </div>
-  <div class="header">
-    <div>
-      <h1>Rapport Historique CGI Maroc (2007 – 2026)</h1>
-      <p>Recherche analysée : <strong>${escapeHtmlCgi(CGI_LAST_QUERY)}</strong></p>
-    </div>
-    <div style="text-align:right;font-size:12.5px;">
-      <strong>${APP_CONFIG.STUDENT_NAME}</strong><br/>
-      Filière : ${APP_CONFIG.STUDENT_FILIERE} • ${APP_CONFIG.ACADEMIC_YEAR}<br/>
-      Édité le ${todayStr}
-    </div>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><span>Années CGI trouvées</span><strong>${CGI_LAST_RESULTS.length} / ${CGI_YEARS.length}</strong></div>
-    <div class="kpi"><span>Occurrences totales</span><strong>${totalHits}</strong></div>
-    <div class="kpi"><span>Évolutions détectées</span><strong style="color:#D97706;">${totalChanges}</strong></div>
-    <div class="kpi"><span>Période</span><strong>${CGI_LAST_RESULTS[0].year} – ${CGI_LAST_RESULTS[CGI_LAST_RESULTS.length - 1].year}</strong></div>
-  </div>
-  ${sectionsHtml}
-  <p style="text-align:center;font-size:11.5px;color:#64748B;margin-top:24px;border-top:1px solid #E2E8F0;padding-top:10px;">
-    Document généré automatiquement par VeilleFiscale Maroc 2026 — ${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE}).
-  </p>
-</body>
-</html>`;
-
+      const reportHtml = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>Rapport CGI (2007–2026)</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:28px;color:#1E293B;}mark.cgi-hl{background:#FEF08A;font-weight:700;}</style></head><body><h1>Rapport Historique CGI Maroc (2007 – 2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</h1><p>${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE}) — ${todayStr} | ${totalHits} occurrences | ${totalChanges} modifications</p>${sectionsHtml}</body></html>`;
       const blob = new Blob([reportHtml], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const safeName = CGI_LAST_QUERY.replace(/[^a-z0-9]/gi, "_").slice(0, 32);
       a.href = url;
-      a.download = `Rapport_CGI_2007_2026_${safeName}.html`;
+      a.download = `Rapport_CGI_2007_2026_${CGI_LAST_QUERY.replace(/[^a-z0-9]/gi, "_").slice(0, 32)}.html`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`Rapport téléchargé : Rapport_CGI_2007_2026_${safeName}.html`);
     }
 
-    // Bind Assistant CGI events
     document.getElementById("cgi-btn-search").addEventListener("click", () => runCgiSearch());
-    document.getElementById("cgi-search-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        runCgiSearch();
-      }
-    });
+    document.getElementById("cgi-search-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runCgiSearch(); } });
     document.getElementById("cgi-btn-rapport").addEventListener("click", downloadCgiRapport);
     document.querySelectorAll(".cgi-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -3159,13 +1841,8 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         renderCgiResults();
       });
     });
+    document.querySelector('[data-view="assistant-cgi"]').addEventListener("click", () => loadCgiDatabase());
 
-    // Précharger la base CGI dès qu'on clique sur l'onglet
-    document.querySelector('[data-view="assistant-cgi"]').addEventListener("click", () => {
-      loadCgiDatabase();
-    });
-
-    // ==================== BOOT ====================
     initStudentIdentity();
     populateSourceSelects();
     renderSources();
