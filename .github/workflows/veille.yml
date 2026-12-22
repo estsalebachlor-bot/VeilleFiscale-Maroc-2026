@@ -1,0 +1,25 @@
+name: Veille Fiscale Automatique
+
+on:
+  schedule:
+    # Kay-khdem koulla nhar m3a 08:00 s-sbah (UTC = Maroc)
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Kay-khellik t-lancerh manuellemant bach t-testi daba!
+
+jobs:
+  run-veille:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Lancer la veille et envoyer l'email
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+        run: python veille_bot.py
