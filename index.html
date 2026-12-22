@@ -471,6 +471,68 @@
     }
     @media (max-width: 960px) { .cgi-search-row { grid-template-columns: 1fr 1fr; } .cgi-search-input { grid-column: 1 / -1; } }
     @media (max-width: 760px) { .cgi-search-row { grid-template-columns: 1fr; } }
+  
+    /* ==================== SYNTHESE DES REFORMES (2007-2026) ==================== */
+    .synth-hero {
+      background: linear-gradient(135deg, #0F3D5E 0%, #1E3A8A 55%, #0D9488 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(15, 61, 94, 0.16);
+    }
+    .synth-hero h3 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .synth-hero p { font-size: 13.5px; color: #E0F2FE; max-width: 780px; }
+    .synth-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-top: 16px;
+    }
+    .synth-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .synth-tab-btn {
+      background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .synth-tab-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .synth-tab-btn.active { background: #FFFFFF; color: #0F3D5E; border-color: #FFFFFF; }
+    .synth-grid { display: flex; flex-direction: column; gap: 16px; }
+    .synth-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-left: 5px solid #0F3D5E; border-radius: 12px; padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .synth-card.tax-IS { border-left-color: #0284C7; }
+    .synth-card.tax-IR { border-left-color: #D97706; }
+    .synth-card.tax-TVA { border-left-color: #059669; }
+    .synth-card-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .synth-card-title { font-size: 16px; font-weight: 800; color: var(--primary); }
+    body.dark-mode .synth-card-title { color: #7DD3FC; }
+    .synth-article-pill {
+      font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: #E0F2FE; color: #0369A1;
+    }
+    .synth-timeline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+    }
+    .synth-step {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 12px 14px; position: relative;
+    }
+    .synth-step.current {
+      border: 1.5px solid #0D9488; background: rgba(13, 148, 136, 0.06);
+    }
+    .synth-step-year {
+      display: inline-block; font-size: 12px; font-weight: 800; color: #FFFFFF;
+      background: #0F3D5E; padding: 2px 9px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .synth-step.current .synth-step-year { background: #0D9488; }
+    .synth-step-val { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+    .synth-step-note { font-size: 12.2px; color: var(--text-muted); line-height: 1.45; }
+
   </style>
 </head>
 <body>
@@ -517,6 +579,10 @@
           <button class="nav-item" data-view="assistant-cgi">
             <span data-i18n="navCgi">Assistant CGI (2007–2026)</span>
             <span class="nav-badge" style="background:#F59E0B; color:#FFF;">20</span>
+          </button>
+          <button class="nav-item" data-view="synthese-cgi">
+            <span data-i18n="navSynth">Synthèse Réformes (2007–2026)</span>
+            <span class="nav-badge" style="background:#059669; color:#FFF;">Top</span>
           </button>
           <button class="nav-item" data-view="alerts">
             <span data-i18n="navAlerts">Alertes & Notifications Email</span>
@@ -815,6 +881,24 @@
             <p>Saisissez un numéro d'article (ex: <strong>Article 19</strong>) ou un mot-clé fiscal et cliquez sur <strong>Rechercher</strong>.<br/>Toutes les éditions stockées dans <code>data/cgi_XXXX.json</code> seront interrogées instantanément.</p>
           </div>
         </div>
+      </section>
+
+      <section class="view-section" id="view-synthese-cgi">
+        <div class="synth-hero">
+          <h3>Synthèse des Réformes Fiscales Maroc (2007 – 2026) — L'Essentiel en 1 Coup d'Œil</h3>
+          <p>Fini les 10 000 lignes de texte ! Retrouvez ici uniquement <strong>la « zobda » (l'évolution exacte : Avant → Année du changement → Actuel 2026)</strong> pour l'IS, l'IR et la TVA. Idéal pour réviser rapidement ou présenter au professeur.</p>
+          <div class="synth-controls">
+            <div class="synth-tabs" id="synth-tax-tabs">
+              <button type="button" class="synth-tab-btn active" data-stax="ALL">Tout (IS, IR, TVA)</button>
+              <button type="button" class="synth-tab-btn" data-stax="IS">IS — Sociétés</button>
+              <button type="button" class="synth-tab-btn" data-stax="IR">IR — Revenu</button>
+              <button type="button" class="synth-tab-btn" data-stax="TVA">TVA</button>
+            </div>
+            <button type="button" class="btn btn-teal" id="synth-btn-pdf" style="background:#FFFFFF; color:#0F3D5E;">📄 Exporter Synthèse PDF</button>
+          </div>
+        </div>
+
+        <div class="synth-grid" id="synth-cards-container"></div>
       </section>
 
       <section class="view-section" id="view-readme">
@@ -2120,6 +2204,143 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     renderAlertKeywords();
     applyLanguage(CURRENT_LANG);
     renderEmailPreview();
+
+    // ==================== SYNTHESE DES REFORMES (2007 - 2026) ====================
+    const SYNTHESE_REFORMES = [
+      {
+        tax: "IS",
+        article: "Article 19 (CGI)",
+        title: "Taux de l'Impôt sur les Sociétés (IS)",
+        steps: [
+          { year: "2007", val: "Taux normal : 35% (Banques & Assurances : 39,6%)", note: "Ancien taux unique appliqué avant la réforme de 2008." },
+          { year: "2008 – 2015", val: "Taux normal réduit à 30% (Banques/Assurances : 37%)", note: "LF 2008 : baisse de 5 points du taux normal pour encourager l'investissement." },
+          { year: "2016 – 2022", val: "Barème progressif (10% / 20% / 30% / 31%)", note: "LF 2016 introduit le progressif, puis LF 2018 le rend proportionnel avant le retour au progressif en 2019 (taux max ramené à 31%)." },
+          { year: "2023 – 2026 (Actuel)", val: "Convergence vers 20% (35% si bénéfice ≥ 100 MDH, 40% banques/assurances)", note: "LF 2023 : réforme sur 4 ans pour converger vers 20% en 2026 pour la majorité des sociétés.", current: true }
+        ]
+      },
+      {
+        tax: "IS",
+        article: "Article 144 (CGI)",
+        title: "Cotisation Minimale (CM) — Taux & Plancher",
+        steps: [
+          { year: "2007 – 2015", val: "0,50% (0,25% produits alimentaires/énergie) • Min : 1 500 DH", note: "Taux appliqué sur le chiffre d'affaires HT et autres produits." },
+          { year: "2016 – 2019", val: "0,50% • Plancher relevé à 3 000 DH", note: "LF 2016 double le minimum forfaitaire de 1 500 DH à 3 000 DH." },
+          { year: "2020 – 2022", val: "0,50% (0,40% en 2022 pour certains secteurs) • 0,60% si déficit", note: "Majoration à 0,60% pour les entreprises déficitaires hors amortissements." },
+          { year: "2023 – 2026 (Actuel)", val: "0,25% (0,15% produits réglementés) • Min : 3 000 DH (IS)", note: "LF 2023 unifie et réduit fortement le taux de cotisation minimale à 0,25%.", current: true }
+        ]
+      },
+      {
+        tax: "IR",
+        article: "Article 73 (CGI)",
+        title: "Barème de l'Impôt sur le Revenu (IR)",
+        steps: [
+          { year: "2007 – 2008", val: "Exonéré ≤ 20 000 DH • Taux max : 44% (> 60 000 DH)", note: "Tranches initiales de l'IR avec une pression fiscale élevée sur les salaires." },
+          { year: "2009", val: "Exonéré ≤ 28 000 DH • Taux max : 40% (> 150 000 DH)", note: "Allègement du barème avec rehaussement du seuil exonéré." },
+          { year: "2010 – 2024", val: "Exonéré ≤ 30 000 DH • Taux max : 38% (> 180 000 DH)", note: "Stabilité du barème pendant 15 ans (0%, 10%, 20%, 30%, 34%, 38%)." },
+          { year: "2025 – 2026 (Actuel)", val: "Exonéré ≤ 40 000 DH • Taux max : 37% (> 180 000 DH)", note: "LF 2025 : révision majeure du barème (0%, 10%, 20%, 30%, 34%, 37%) qui soulage les classes moyennes.", current: true }
+        ]
+      },
+      {
+        tax: "IR",
+        article: "Article 74 (CGI)",
+        title: "Réduction pour Charges de Famille (IR)",
+        steps: [
+          { year: "2007 – 2023", val: "360 DH / an par personne à charge (Plafond : 2 160 DH / an)", note: "Soit un maximum de 6 personnes à charge (conjoint + enfants)." },
+          { year: "2024 – 2026 (Actuel)", val: "500 DH / an par personne à charge (Plafond : 3 000 DH / an)", note: "LF 2024 : augmentation de 360 DH à 500 DH par personne à charge (max 6 personnes).", current: true }
+        ]
+      },
+      {
+        tax: "TVA",
+        article: "Articles 98 & 99 (CGI)",
+        title: "Taux de la Taxe sur la Valeur Ajoutée (TVA)",
+        steps: [
+          { year: "2007 – 2023", val: "5 taux : 20% (normal), 14%, 10%, 7% (réduits) et 0%", note: "Système multi-taux jugé complexe et générateur de butoirs de TVA." },
+          { year: "2024 – 2026 (Actuel)", val: "Convergence vers 2 taux : 20% (normal) et 10% (réduit)", note: "LF 2024 : suppression progressive des taux de 7% et 14% d'ici 2026 (eau, électricité, transport, services).", current: true }
+        ]
+      },
+      {
+        tax: "TVA",
+        article: "Article 117 (CGI)",
+        title: "Retenue à la Source & Auto-liquidation TVA",
+        steps: [
+          { year: "2007 – 2023", val: "Pas de retenue à la source généralisée (sauf prestations étrangères)", note: "Le fournisseur collectait et reversait directement la TVA." },
+          { year: "2024 – 2026 (Actuel)", val: "Retenue à la source TVA (75% ou 100%) + Auto-liquidation", note: "LF 2024 : instauration de la RAS TVA sur les prestations de services (si attestation de régularité non fournie) pour lutter contre les fausses factures.", current: true }
+        ]
+      }
+    ];
+
+    let SYNTH_FILTER = "ALL";
+
+    function renderSyntheseCards() {
+      const container = document.getElementById("synth-cards-container");
+      if (!container) return;
+      const list = SYNTH_FILTER === "ALL"
+        ? SYNTHESE_REFORMES
+        : SYNTHESE_REFORMES.filter((item) => item.tax === SYNTH_FILTER);
+
+      container.innerHTML = list.map((item) => `
+        <div class="synth-card tax-${item.tax}">
+          <div class="synth-card-header">
+            <div class="synth-card-title">${item.title}</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="synth-article-pill">${item.article}</span>
+              <span class="badge ${item.tax === "IS" ? "badge-juridique" : item.tax === "IR" ? "badge-alert" : "badge-presse"}">${item.tax}</span>
+            </div>
+          </div>
+          <div class="synth-timeline">
+            ${item.steps.map((s) => `
+              <div class="synth-step ${s.current ? "current" : ""}">
+                <span class="synth-step-year">${s.year}</span>
+                <div class="synth-step-val">${s.val}</div>
+                <div class="synth-step-note">${s.note}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openSynthPdf() {
+      const list = SYNTH_FILTER === "ALL"
+        ? SYNTHESE_REFORMES
+        : SYNTHESE_REFORMES.filter((item) => item.tax === SYNTH_FILTER);
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+      const cardsHtml = list.map((item) => `
+        <div style="border:1px solid #CBD5E1; border-left:5px solid ${item.tax === "IS" ? "#0284C7" : item.tax === "IR" ? "#D97706" : "#059669"}; border-radius:10px; padding:14px 16px; margin-bottom:14px; page-break-inside:avoid;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:15px; color:#0F3D5E;">${item.title}</strong>
+            <span style="font-size:12px; background:#E0F2FE; color:#0369A1; padding:2px 8px; border-radius:999px; font-weight:700;">${item.article} — ${item.tax}</span>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+            ${item.steps.map((s) => `
+              <tr style="border-top:1px solid #E2E8F0; background:${s.current ? "#ECFDF5" : "#FFFFFF"};">
+                <td style="padding:7px 8px; width:140px; font-weight:700; color:#0F3D5E;">${s.year}</td>
+                <td style="padding:7px 8px; font-weight:700; color:#1E293B;">${s.val}</td>
+                <td style="padding:7px 8px; color:#475569;">${s.note}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      `).join("");
+
+      const win = window.open("", "_blank");
+      if (!win) { showToast("Veuillez autoriser les fenêtres pop-up pour générer le PDF."); return; }
+      win.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>Synthèse Réformes CGI (2007–2026)</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#1E293B;}h1{color:#0F3D5E;font-size:20px;margin-bottom:4px;}@media print{body{padding:0;}}</style></head><body><h1>Synthèse des Réformes Fiscales Maroc (2007 – 2026)</h1><p style="font-size:13px;color:#475569;margin-bottom:16px;">${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE} — ${APP_CONFIG.ACADEMIC_YEAR}) | Édité le ${todayStr}</p>${cardsHtml}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    document.querySelectorAll(".synth-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".synth-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        SYNTH_FILTER = btn.getAttribute("data-stax");
+        renderSyntheseCards();
+      });
+    });
+    const synthPdfBtn = document.getElementById("synth-btn-pdf");
+    if (synthPdfBtn) synthPdfBtn.addEventListener("click", openSynthPdf);
+
+    renderSyntheseCards();
   </script>
 </body>
 </html>
