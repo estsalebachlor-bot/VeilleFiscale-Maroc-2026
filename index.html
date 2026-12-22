@@ -532,6 +532,50 @@
     .synth-step.current .synth-step-year { background: #0D9488; }
     .synth-step-val { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
     .synth-step-note { font-size: 12.2px; color: var(--text-muted); line-height: 1.45; }
+    .synth-search-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center;
+    }
+    .synth-search-input {
+      flex: 1; min-width: 240px; padding: 11px 16px; border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.96);
+      color: #0F172A; font-size: 14px; font-weight: 600; outline: none;
+    }
+    .synth-search-input:focus { border-color: #5EEAD4; box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.3); }
+    .synth-btn-analyze {
+      background: #F59E0B; color: #FFFFFF; border: none; padding: 11px 20px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+    .synth-btn-analyze:hover { background: #D97706; }
+    .synth-btn-reset {
+      background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .synth-quick-row {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center;
+    }
+    .synth-quick-chip {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .synth-quick-chip:hover { background: #FFFFFF; color: #0F3D5E; }
+    .synth-status-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-bottom: 6px; margin-left: 4px;
+    }
+    .synth-status-changed { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+    .synth-status-same { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+    .synth-nums-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+    .synth-num-chip {
+      background: #E0F2FE; color: #0369A1; font-size: 11.5px; font-weight: 800;
+      padding: 2px 8px; border-radius: 6px; border: 1px solid #BAE6FD;
+    }
+    body.dark-mode .synth-num-chip { background: rgba(2, 132, 199, 0.25); color: #7DD3FC; border-color: rgba(125, 211, 252, 0.3); }
+    .synth-diff-box {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle); font-size: 12px; line-height: 1.5; max-height: 140px; overflow-y: auto;
+    }
 
   </style>
 </head>
@@ -886,7 +930,23 @@
       <section class="view-section" id="view-synthese-cgi">
         <div class="synth-hero">
           <h3>Synthèse des Réformes Fiscales Maroc (2007 – 2026) — L'Essentiel en 1 Coup d'Œil</h3>
-          <p>Fini les 10 000 lignes de texte ! Retrouvez ici uniquement <strong>la « zobda » (l'évolution exacte : Avant → Année du changement → Actuel 2026)</strong> pour l'IS, l'IR et la TVA. Idéal pour réviser rapidement ou présenter au professeur.</p>
+          <p>Fini les 10 000 lignes de texte ! Tapez un <strong>numéro d'article</strong> (ex: <em>Article 19</em>) ou un <strong>mot-clé</strong> (ex: <em>taux IS, cotisation minimale, TVA 10%</em>) pour extraire automatiquement <strong>les taux (%, DH, MDH)</strong> et les années de changement depuis votre base CGI (2007–2026).</p>
+          <div class="synth-search-bar">
+            <input type="text" id="synth-search-input" class="synth-search-input" placeholder="Ex: Article 19, Article 73, Article 98, taux IS, cotisation minimale, exonération..." />
+            <button type="button" class="synth-btn-analyze" id="synth-btn-analyze">⚡ Analyser CGI (2007–2026)</button>
+            <button type="button" class="synth-btn-reset" id="synth-btn-reset" title="Revenir aux cartes par défaut">↺ Réinitialiser</button>
+          </div>
+          <div class="synth-quick-row">
+            <span style="font-size:11.5px; color:#BAE6FD; font-weight:600;">Exemples rapides :</span>
+            <button type="button" class="synth-quick-chip" data-sq="Article 19">Article 19 (IS)</button>
+            <button type="button" class="synth-quick-chip" data-sq="Article 144">Article 144 (CM)</button>
+            <button type="button" class="synth-quick-chip" data-sq="Article 73">Article 73 (IR)</button>
+            <button type="button" class="synth-quick-chip" data-sq="Article 98">Article 98 (TVA)</button>
+            <button type="button" class="synth-quick-chip" data-sq="Article 57">Article 57 (Exonérations)</button>
+            <button type="button" class="synth-quick-chip" data-sq="taux IS">taux IS</button>
+            <button type="button" class="synth-quick-chip" data-sq="cotisation minimale">cotisation minimale</button>
+            <button type="button" class="synth-quick-chip" data-sq="retenue à la source">retenue à la source</button>
+          </div>
           <div class="synth-controls">
             <div class="synth-tabs" id="synth-tax-tabs">
               <button type="button" class="synth-tab-btn active" data-stax="ALL">Tout (IS, IR, TVA)</button>
@@ -897,6 +957,7 @@
             <button type="button" class="btn btn-teal" id="synth-btn-pdf" style="background:#FFFFFF; color:#0F3D5E;">📄 Exporter Synthèse PDF</button>
           </div>
         </div>
+        <div id="synth-auto-status" style="display:none; padding:10px 14px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-subtle); font-size:13px; font-weight:600; color:var(--primary);"></div>
 
         <div class="synth-grid" id="synth-cards-container"></div>
       </section>
@@ -2271,35 +2332,6 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
 
     let SYNTH_FILTER = "ALL";
 
-    function renderSyntheseCards() {
-      const container = document.getElementById("synth-cards-container");
-      if (!container) return;
-      const list = SYNTH_FILTER === "ALL"
-        ? SYNTHESE_REFORMES
-        : SYNTHESE_REFORMES.filter((item) => item.tax === SYNTH_FILTER);
-
-      container.innerHTML = list.map((item) => `
-        <div class="synth-card tax-${item.tax}">
-          <div class="synth-card-header">
-            <div class="synth-card-title">${item.title}</div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <span class="synth-article-pill">${item.article}</span>
-              <span class="badge ${item.tax === "IS" ? "badge-juridique" : item.tax === "IR" ? "badge-alert" : "badge-presse"}">${item.tax}</span>
-            </div>
-          </div>
-          <div class="synth-timeline">
-            ${item.steps.map((s) => `
-              <div class="synth-step ${s.current ? "current" : ""}">
-                <span class="synth-step-year">${s.year}</span>
-                <div class="synth-step-val">${s.val}</div>
-                <div class="synth-step-note">${s.note}</div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-    }
-
     function openSynthPdf() {
       const list = SYNTH_FILTER === "ALL"
         ? SYNTHESE_REFORMES
@@ -2339,6 +2371,230 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
     });
     const synthPdfBtn = document.getElementById("synth-btn-pdf");
     if (synthPdfBtn) synthPdfBtn.addEventListener("click", openSynthPdf);
+
+    let SYNTH_ACTIVE_CARDS = null; // null = default SYNTHESE_REFORMES, array = dynamic results from CGI JSON
+    let SYNTH_ACTIVE_QUERY = "";
+
+    function extractNumbersAndRates(text) {
+      if (!text) return [];
+      const matches = text.match(/\b\d{1,3}(?:[\s.,]\d{3})*(?:[.,]\d+)?\s*(?:%|MDH|DH|dirhams?|pour\s*cent)\b/gi) || [];
+      const unique = [];
+      matches.forEach((m) => {
+        const clean = m.replace(/\s+/g, " ").trim();
+        if (!unique.some((u) => u.toLowerCase() === clean.toLowerCase())) unique.push(clean);
+      });
+      return unique.slice(0, 10);
+    }
+
+    function extractBestSnippet(text, query) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (clean.length <= 220) return clean;
+      const qLow = (query || "").toLowerCase();
+      const idx = qLow ? clean.toLowerCase().indexOf(qLow) : -1;
+      if (idx >= 0) {
+        const start = Math.max(0, idx - 60);
+        const end = Math.min(clean.length, idx + 180);
+        return (start > 0 ? "…" : "") + clean.slice(start, end) + (end < clean.length ? "…" : "");
+      }
+      return clean.slice(0, 220) + "…";
+    }
+
+    async function runAutoSyntheseSearch(rawQuery) {
+      const q = (rawQuery || document.getElementById("synth-search-input").value).trim();
+      const statusBox = document.getElementById("synth-auto-status");
+      if (!q) {
+        SYNTH_ACTIVE_CARDS = null;
+        SYNTH_ACTIVE_QUERY = "";
+        if (statusBox) statusBox.style.display = "none";
+        renderSyntheseCards();
+        return;
+      }
+
+      if (statusBox) {
+        statusBox.style.display = "block";
+        statusBox.textContent = "⏳ Analyse automatique des 20 éditions CGI (2007–2026) en cours...";
+      }
+
+      const ok = await loadCgiDatabase();
+      if (!ok) {
+        if (statusBox) {
+          statusBox.innerHTML = "⚠️ Impossible de charger <code>data/cgi_XXXX.json</code> (vérifiez que la page est sur GitHub Pages). Les cartes par défaut restent affichées.";
+        }
+        return;
+      }
+
+      SYNTH_ACTIVE_QUERY = q;
+      const qLower = q.toLowerCase();
+      const isExactArticle = /^article\s+\d+/i.test(qLower);
+
+      const yearEntries = [];
+      for (const yr of CGI_YEARS) {
+        const list = CGI_CACHE[yr] || [];
+        let matches = [];
+        if (isExactArticle) {
+          const exactRe = new RegExp("^" + qLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\b|[^0-9])", "i");
+          matches = list.filter((a) => exactRe.test((a.article || "").trim()));
+          if (matches.length === 0) {
+            matches = list.filter((a) => (a.article || "").toLowerCase().includes(qLower) || (a.texte || "").toLowerCase().includes(qLower));
+          }
+        } else {
+          matches = list.filter((a) => (a.article || "").toLowerCase().includes(qLower) || (a.texte || "").toLowerCase().includes(qLower));
+        }
+
+        if (matches.length > 0) {
+          const art = matches[0];
+          const taxRaw = (art.impot || "IS").toUpperCase();
+          const tax = taxRaw.includes("TVA") ? "TVA" : (taxRaw.includes("IR") ? "IR" : "IS");
+          const fullText = matches.slice(0, 3).map((m) => m.texte || "").join(" ");
+          const sig = normalizeTextForDiff(fullText.slice(0, 900));
+          yearEntries.push({
+            year: yr,
+            tax,
+            article: art.article || q,
+            text: fullText,
+            sig,
+            nums: extractNumbersAndRates(fullText),
+            snippet: extractBestSnippet(fullText, q)
+          });
+        }
+      }
+
+      if (yearEntries.length === 0) {
+        SYNTH_ACTIVE_CARDS = [];
+        if (statusBox) statusBox.textContent = `Aucun article trouvé dans CGI (2007–2026) pour « ${q} ».`;
+        renderSyntheseCards();
+        return;
+      }
+
+      // Group consecutive identical years into single cards
+      const groupedSteps = [];
+      let prevSig = null;
+      let prevText = "";
+      let changeCount = 0;
+
+      for (const e of yearEntries) {
+        if (groupedSteps.length > 0 && e.sig === prevSig) {
+          const last = groupedSteps[groupedSteps.length - 1];
+          last.endYear = e.year;
+          last.year = last.startYear === last.endYear ? `${last.startYear}` : `${last.startYear} – ${last.endYear}`;
+          last.isGrouped = true;
+        } else {
+          const isChanged = groupedSteps.length > 0;
+          if (isChanged) changeCount++;
+          let diffHtml = "";
+          if (isChanged && prevText) {
+            const d = computeWordDiff(prevText.slice(0, 500), e.text.slice(0, 500), q);
+            if (d.added > 0 || d.removed > 0) diffHtml = d.html;
+          }
+          groupedSteps.push({
+            startYear: e.year,
+            endYear: e.year,
+            prevYear: groupedSteps.length > 0 ? groupedSteps[groupedSteps.length - 1].endYear : null,
+            year: `${e.year}`,
+            val: e.nums.length > 0 ? e.nums.join(" • ") : "Aucune donnée chiffrée détectée",
+            nums: e.nums,
+            note: e.snippet,
+            isChanged,
+            isGrouped: false,
+            diffHtml,
+            current: e.year === CGI_YEARS[CGI_YEARS.length - 1]
+          });
+          prevSig = e.sig;
+          prevText = e.text;
+        }
+      }
+
+      // Mark latest step as current
+      if (groupedSteps.length > 0) {
+        groupedSteps.forEach((s) => { s.current = false; });
+        groupedSteps[groupedSteps.length - 1].current = true;
+      }
+
+      const mainTax = yearEntries[0].tax;
+      SYNTH_ACTIVE_CARDS = [{
+        tax: mainTax,
+        article: yearEntries[0].article,
+        title: `Évolution automatique : « ${q} » (${yearEntries[0].year} – ${yearEntries[yearEntries.length - 1].year})`,
+        steps: groupedSteps
+      }];
+
+      if (statusBox) {
+        statusBox.innerHTML = `✅ Analyse terminée pour <strong>« ${escapeHtmlCgi(q)} »</strong> : <strong>${yearEntries.length}</strong> année(s) trouvée(s) regroupées en <strong>${groupedSteps.length}</strong> étape(s) • <strong>${changeCount}</strong> changement(s) détecté(s).`;
+      }
+      renderSyntheseCards();
+    }
+
+    function renderSyntheseCards() {
+      const container = document.getElementById("synth-cards-container");
+      if (!container) return;
+      const sourceList = SYNTH_ACTIVE_CARDS !== null ? SYNTH_ACTIVE_CARDS : SYNTHESE_REFORMES;
+      const list = SYNTH_FILTER === "ALL"
+        ? sourceList
+        : sourceList.filter((item) => item.tax === SYNTH_FILTER);
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="cgi-empty-state"><h4>Aucun résultat pour ce filtre / recherche</h4><p>Essayez un autre article (ex: <strong>Article 19</strong>) ou cliquez sur <strong>↺ Réinitialiser</strong>.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => `
+        <div class="synth-card tax-${item.tax}">
+          <div class="synth-card-header">
+            <div class="synth-card-title">${escapeHtmlCgi(item.title)}</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="synth-article-pill">${escapeHtmlCgi(item.article)}</span>
+              <span class="badge ${item.tax === "IS" ? "badge-juridique" : item.tax === "IR" ? "badge-alert" : "badge-presse"}">${item.tax}</span>
+            </div>
+          </div>
+          <div class="synth-timeline">
+            ${item.steps.map((s) => {
+              const badgeHtml = s.isChanged
+                ? `<span class="synth-status-badge synth-status-changed">⚡ Tbdl f ${s.startYear}${s.prevYear ? " (vs " + s.prevYear + ")" : ""}</span>`
+                : (s.isGrouped
+                  ? `<span class="synth-status-badge synth-status-same">✓ Ma tbdlch mn ${s.startYear} l ${s.endYear}</span>`
+                  : "");
+              const numsHtml = (s.nums && s.nums.length > 0)
+                ? `<div class="synth-nums-row">${s.nums.map((n) => `<span class="synth-num-chip">${escapeHtmlCgi(n)}</span>`).join("")}</div>`
+                : "";
+              const diffBoxHtml = s.diffHtml
+                ? `<div class="synth-diff-box">${s.diffHtml}</div>`
+                : "";
+              return `
+                <div class="synth-step ${s.current ? "current" : ""}">
+                  <div>
+                    <span class="synth-step-year">${s.year}${s.current ? " (Actuel)" : ""}</span>
+                    ${badgeHtml}
+                  </div>
+                  ${numsHtml || `<div class="synth-step-val">${escapeHtmlCgi(s.val)}</div>`}
+                  <div class="synth-step-note">${escapeHtmlCgi(s.note)}</div>
+                  ${diffBoxHtml}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("synth-btn-analyze").addEventListener("click", () => runAutoSyntheseSearch());
+    document.getElementById("synth-search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runAutoSyntheseSearch(); }
+    });
+    document.getElementById("synth-btn-reset").addEventListener("click", () => {
+      document.getElementById("synth-search-input").value = "";
+      SYNTH_ACTIVE_CARDS = null;
+      SYNTH_ACTIVE_QUERY = "";
+      const statusBox = document.getElementById("synth-auto-status");
+      if (statusBox) statusBox.style.display = "none";
+      renderSyntheseCards();
+    });
+    document.querySelectorAll(".synth-quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const q = chip.getAttribute("data-sq");
+        document.getElementById("synth-search-input").value = q;
+        runAutoSyntheseSearch(q);
+      });
+    });
 
     renderSyntheseCards();
   </script>
