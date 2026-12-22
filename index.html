@@ -402,95 +402,20 @@
     .cgi-loader { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; margin-top: 12px; display: none; }
     .cgi-loader.active { display: block; }
     .cgi-loader-bar { height: 100%; width: 0%; background: #5EEAD4; border-radius: 999px; transition: width 0.2s ease; }
+        .cgi-btn-pdf-modifs { background: #DC2626; color: #FFFFFF; border: none; padding: 13px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); }
+    .cgi-btn-pdf-modifs:hover:not(:disabled) { background: #B91C1C; transform: translateY(-1px); }
+    .cgi-btn-pdf-modifs:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cgi-diff-add { background: #DCFCE7; color: #166534; padding: 1px 4px; border-radius: 3px; font-weight: 600; text-decoration: none; }
+    .cgi-diff-del { background: #FEE2E2; color: #991B1B; padding: 1px 4px; border-radius: 3px; text-decoration: line-through; }
+    body.dark-mode .cgi-diff-add { background: rgba(22, 163, 74, 0.28); color: #86EFAC; }
+    body.dark-mode .cgi-diff-del { background: rgba(220, 38, 38, 0.28); color: #FCA5A5; }
+    .cgi-diff-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .cgi-diff-badge-add { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #DCFCE7; color: #166534; }
+    .cgi-diff-badge-del { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FEE2E2; color: #991B1B; }
+    body.dark-mode .cgi-diff-badge-add { background: rgba(22, 163, 74, 0.25); color: #86EFAC; }
+    body.dark-mode .cgi-diff-badge-del { background: rgba(220, 38, 38, 0.25); color: #FCA5A5; }
+    @media (max-width: 960px) { .cgi-search-row { grid-template-columns: 1fr 1fr; } .cgi-search-input { grid-column: 1 / -1; } }
     @media (max-width: 760px) { .cgi-search-row { grid-template-columns: 1fr; } }
-
-    /* ==================== COLORED DIFF (MODIFICATIONS 2007-2026) ==================== */
-    .cgi-diff-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .cgi-diff-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .cgi-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-    .cgi-swatch-add { background: #BBF7D0; border: 1px solid #16A34A; }
-    .cgi-swatch-del { background: #FECACA; border: 1px solid #DC2626; }
-    .cgi-swatch-hl  { background: #FEF08A; border: 1px solid #CA8A04; }
-
-    .diff-add {
-      background: #DCFCE7;
-      color: #166534;
-      padding: 1px 3px;
-      border-radius: 3px;
-      font-weight: 700;
-      border-bottom: 2px solid #22C55E;
-      text-decoration: none;
-    }
-    .diff-del {
-      background: #FEE2E2;
-      color: #991B1B;
-      padding: 1px 3px;
-      border-radius: 3px;
-      text-decoration: line-through;
-      opacity: 0.9;
-    }
-    body.dark-mode .diff-add {
-      background: rgba(34, 197, 94, 0.25);
-      color: #86EFAC;
-      border-bottom-color: #22C55E;
-    }
-    body.dark-mode .diff-del {
-      background: rgba(239, 68, 68, 0.25);
-      color: #FCA5A5;
-    }
-    .cgi-diff-summary-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-      margin-bottom: 8px;
-    }
-    .cgi-diff-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .cgi-diff-pill.add { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-    .cgi-diff-pill.del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
-    .cgi-diff-pill.prev { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
-
-    .cgi-btn-rapport-pdf {
-      background: #DC2626;
-      color: #FFFFFF;
-      border: none;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
-    }
-    .cgi-btn-rapport-pdf:hover:not(:disabled) { background: #B91C1C; transform: translateY(-1px); }
-    .cgi-btn-rapport-pdf:disabled { opacity: 0.55; cursor: not-allowed; }
-    @media (max-width: 900px) { .cgi-search-row { grid-template-columns: 1fr; } }
-
   </style>
 </head>
 <body>
@@ -768,8 +693,8 @@
           <div class="cgi-search-row">
             <input type="text" id="cgi-search-input" class="cgi-search-input" placeholder="Ex: Article 19, Article 73, Article 98, cotisation minimale, TVA..." />
             <button type="button" class="cgi-btn-search" id="cgi-btn-search">Rechercher (2007–2026)</button>
-            <button type="button" class="cgi-btn-rapport-pdf" id="cgi-btn-rapport-diff" disabled title="Générer un rapport PDF contenant uniquement les modifications colorées (2007–2026)">📄 PDF Modifications</button>
-            <button type="button" class="cgi-btn-rapport" id="cgi-btn-rapport" disabled title="Télécharger le rapport complet HTML imprimable en PDF">Rapport Complet</button>
+            <button type="button" class="cgi-btn-rapport" id="cgi-btn-rapport" disabled title="Télécharger le rapport complet avec modifications colorées">Rapport Complet</button>
+            <button type="button" class="cgi-btn-pdf-modifs" id="cgi-btn-pdf-modifs" disabled title="Générer un rapport PDF contenant uniquement les modifications (2007–2026)">📄 PDF Modifications</button>
           </div>
 
           <div class="cgi-loader" id="cgi-loader">
@@ -800,15 +725,15 @@
             <button type="button" class="cgi-pill-toggle active" data-cgimode="all">Toutes les années</button>
             <button type="button" class="cgi-pill-toggle" data-cgimode="changed">Uniquement les changements</button>
           </div>
+          <div class="cgi-diff-legend">
+            <span>Légende :</span>
+            <span class="cgi-diff-add">Ajouté</span>
+            <span class="cgi-diff-del">Supprimé / Modifié</span>
+          </div>
           <div class="cgi-filter-group">
             <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Ordre :</span>
             <button type="button" class="cgi-pill-toggle active" data-cgiorder="desc">2026 → 2007</button>
             <button type="button" class="cgi-pill-toggle" data-cgiorder="asc">2007 → 2026</button>
-          </div>
-          <div class="cgi-diff-legend">
-            <span class="cgi-diff-legend-item"><span class="cgi-swatch cgi-swatch-add"></span> Ajouté / Nouveau</span>
-            <span class="cgi-diff-legend-item"><span class="cgi-swatch cgi-swatch-del"></span> Supprimé / Ancien</span>
-            <span class="cgi-diff-legend-item"><span class="cgi-swatch cgi-swatch-hl"></span> Recherche</span>
           </div>
         </div>
 
@@ -1787,98 +1712,76 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       return String(str || "").toLowerCase().replace(/\s+/g, " ").trim();
     }
 
-    // ==================== WORD-LEVEL COLORED DIFF ====================
-    function tokenizeWords(text) {
-      return String(text || "").match(/\S+|\s+/g) || [];
-    }
-
-    function computeColoredDiff(oldText, newText, query) {
-      const aTokens = tokenizeWords(oldText);
-      const bTokens = tokenizeWords(newText);
-
-      // Compare only non-whitespace words for clean LCS diff
-      const aWords = [];
-      const bWords = [];
-      aTokens.forEach((t) => { if (!/^\s+$/.test(t)) aWords.push(t); });
-      bTokens.forEach((t) => { if (!/^\s+$/.test(t)) bWords.push(t); });
-
-      // Safety cap for extremely long articles to keep UI instant
-      const maxLen = 450;
-      const aSlice = aWords.slice(0, maxLen);
-      const bSlice = bWords.slice(0, maxLen);
-      const m = aSlice.length;
-      const n = bSlice.length;
-
-      // Build LCS table
-      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    function computeWordDiff(oldText, newText, query) {
+      const a = String(oldText || "").trim().split(/(\s+)/);
+      const b = String(newText || "").trim().split(/(\s+)/);
+      // Fast guard for very long texts to keep UI responsive
+      if (a.length * b.length > 350000) {
+        return {
+          html: highlightTextCgi(newText, query),
+          added: 0,
+          removed: 0
+        };
+      }
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
       for (let i = m - 1; i >= 0; i--) {
         for (let j = n - 1; j >= 0; j--) {
-          if (aSlice[i].toLowerCase() === bSlice[j].toLowerCase()) {
-            dp[i][j] = dp[i + 1][j + 1] + 1;
-          } else {
-            dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
-          }
+          if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+          else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
         }
       }
-
-      const parts = [];
-      let addedCount = 0;
-      let removedCount = 0;
       let i = 0, j = 0;
-
+      const parts = [];
+      let added = 0, removed = 0;
       while (i < m && j < n) {
-        if (aSlice[i].toLowerCase() === bSlice[j].toLowerCase()) {
-          parts.push({ type: "same", text: bSlice[j] });
+        if (a[i] === b[j]) {
+          parts.push(highlightTextCgi(b[j], query));
           i++; j++;
         } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-          parts.push({ type: "del", text: aSlice[i] });
-          removedCount++;
+          if (a[i].trim()) {
+            parts.push(`<del class="cgi-diff-del">${escapeHtmlCgi(a[i])}</del>`);
+            removed++;
+          } else {
+            parts.push(escapeHtmlCgi(a[i]));
+          }
           i++;
         } else {
-          parts.push({ type: "add", text: bSlice[j] });
-          addedCount++;
+          if (b[j].trim()) {
+            parts.push(`<ins class="cgi-diff-add">${escapeHtmlCgi(b[j])}</ins>`);
+            added++;
+          } else {
+            parts.push(escapeHtmlCgi(b[j]));
+          }
           j++;
         }
       }
       while (i < m) {
-        parts.push({ type: "del", text: aSlice[i++] });
-        removedCount++;
+        if (a[i].trim()) {
+          parts.push(`<del class="cgi-diff-del">${escapeHtmlCgi(a[i])}</del>`);
+          removed++;
+        } else {
+          parts.push(escapeHtmlCgi(a[i]));
+        }
+        i++;
       }
       while (j < n) {
-        parts.push({ type: "add", text: bSlice[j++] });
-        addedCount++;
-      }
-
-      // Append remaining text if truncated
-      if (aWords.length > maxLen || bWords.length > maxLen) {
-        const rest = bWords.slice(maxLen).join(" ");
-        if (rest) parts.push({ type: "same", text: " " + rest });
-      }
-
-      // Merge consecutive same/add/del tokens for cleaner HTML
-      const merged = [];
-      for (const p of parts) {
-        if (merged.length > 0 && merged[merged.length - 1].type === p.type) {
-          merged[merged.length - 1].text += " " + p.text;
+        if (b[j].trim()) {
+          parts.push(`<ins class="cgi-diff-add">${escapeHtmlCgi(b[j])}</ins>`);
+          added++;
         } else {
-          merged.push({ type: p.type, text: p.text });
+          parts.push(escapeHtmlCgi(b[j]));
         }
+        j++;
       }
-
-      const htmlOut = merged.map((seg) => {
-        if (seg.type === "add") return `<ins class="diff-add">${escapeHtmlCgi(seg.text)}</ins>`;
-        if (seg.type === "del") return `<del class="diff-del">${escapeHtmlCgi(seg.text)}</del>`;
-        return highlightTextCgi(seg.text, query);
-      }).join(" ");
-
-      return { html: htmlOut, addedCount, removedCount };
+      return { html: parts.join(""), added, removed };
     }
 
     async function runCgiSearch(rawQuery) {
       const q = (rawQuery || document.getElementById("cgi-search-input").value).trim();
       const container = document.getElementById("cgi-results-container");
       const btnRapport = document.getElementById("cgi-btn-rapport");
-      const btnRapportDiff = document.getElementById("cgi-btn-rapport-diff");
+      const btnPdfModifs = document.getElementById("cgi-btn-pdf-modifs");
       if (!q) { showToast("Veuillez saisir un article ou un mot-clé (ex: Article 19)."); return; }
 
       const ok = await loadCgiDatabase();
@@ -1893,8 +1796,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
 
       const results = [];
       let prevSignature = null;
-      let prevYear = null;
-      let prevMatches = [];
+      let prevMatches = null;
       let totalHits = 0;
       let totalChanges = 0;
 
@@ -1915,18 +1817,26 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
           const sig = normalizeTextForDiff(matches.map((m) => m.article + " " + m.texte.slice(0, 600)).join(" | "));
           const isChanged = prevSignature !== null && sig !== prevSignature;
           if (isChanged) totalChanges++;
-          totalHits += matches.length;
-          results.push({
-            year: yr,
-            prevYear: prevYear,
-            prevMatches: prevMatches.slice(),
-            matches,
-            isChanged,
-            isFirst: results.length === 0
-          });
+          const articleDiffs = [];
+          let addedCount = 0;
+          let removedCount = 0;
+          if (isChanged && prevMatches) {
+            matches.forEach((m, idx) => {
+              const prevArt = prevMatches.find((p) => (p.article || "").trim().toLowerCase() === (m.article || "").trim().toLowerCase()) || prevMatches[idx];
+              if (prevArt && normalizeTextForDiff(prevArt.texte) !== normalizeTextForDiff(m.texte)) {
+                const d = computeWordDiff(prevArt.texte, m.texte, q);
+                articleDiffs.push(d);
+                addedCount += d.added;
+                removedCount += d.removed;
+              } else {
+                articleDiffs.push({ html: highlightTextCgi(m.texte, q), added: 0, removed: 0 });
+              }
+            });
+          }
           prevSignature = sig;
-          prevYear = yr;
           prevMatches = matches;
+          totalHits += matches.length;
+          results.push({ year: yr, matches, isChanged, isFirst: results.length === 0, articleDiffs, addedCount, removedCount });
         }
       }
 
@@ -1938,7 +1848,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       document.getElementById("cgi-stat-changes").textContent = totalChanges;
       document.getElementById("cgi-stat-range").textContent = results.length > 0 ? `${results[0].year} – ${results[results.length - 1].year}` : "—";
       btnRapport.disabled = results.length === 0;
-      if (btnRapportDiff) btnRapportDiff.disabled = totalChanges === 0 && results.length === 0;
+      if (btnPdfModifs) btnPdfModifs.disabled = totalChanges === 0;
       renderCgiResults();
     }
 
@@ -1958,38 +1868,26 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
         const statusBadge = entry.isFirst
           ? `<span class="cgi-impot-badge">Référence initiale (${entry.year})</span>`
           : entry.isChanged
-            ? `<span class="cgi-change-badge">⚡ Modification détectée vs CGI ${entry.prevYear}</span>`
-            : `<span class="cgi-same-badge">✓ Texte identique à CGI ${entry.prevYear}</span>`;
+            ? `<span class="cgi-change-badge">⚡ Modification détectée vs édition précédente</span>`
+            : `<span class="cgi-same-badge">✓ Texte identique à l'édition précédente</span>`;
+
+        const diffStatsHtml = entry.isChanged && (entry.addedCount > 0 || entry.removedCount > 0)
+          ? `<span class="cgi-diff-badge-add">+ ${entry.addedCount} ajouté(s)</span><span class="cgi-diff-badge-del">− ${entry.removedCount} supprimé(s)</span>`
+          : "";
 
         const articlesHtml = entry.matches.slice(0, 8).map((art, idx) => {
-          let bodyHtml = highlightTextCgi(art.texte, CGI_LAST_QUERY);
-          let diffPillsHtml = "";
-
-          if (entry.isChanged && entry.prevMatches && entry.prevMatches.length > 0) {
-            const oldArt = entry.prevMatches.find((p) => normalizeTextForDiff(p.article) === normalizeTextForDiff(art.article)) || entry.prevMatches[idx] || entry.prevMatches[0];
-            if (oldArt && normalizeTextForDiff(oldArt.texte) !== normalizeTextForDiff(art.texte)) {
-              const diffRes = computeColoredDiff(oldArt.texte, art.texte, CGI_LAST_QUERY);
-              bodyHtml = diffRes.html;
-              diffPillsHtml = `
-                <div class="cgi-diff-summary-pills">
-                  <span class="cgi-diff-pill prev">Comparé à CGI ${entry.prevYear}</span>
-                  <span class="cgi-diff-pill add">+ ${diffRes.addedCount} mot(s) ajouté(s)</span>
-                  <span class="cgi-diff-pill del">− ${diffRes.removedCount} mot(s) supprimé(s)</span>
-                </div>
-              `;
-            }
-          }
-
+          const textHtml = (entry.isChanged && entry.articleDiffs && entry.articleDiffs[idx])
+            ? entry.articleDiffs[idx].html
+            : highlightTextCgi(art.texte, CGI_LAST_QUERY);
           return `
-            <div class="cgi-article-block">
-              <div class="cgi-article-title">
-                <span>${highlightTextCgi(art.article, CGI_LAST_QUERY)}</span>
-                <span class="cgi-impot-badge">${escapeHtmlCgi(art.impot || "CGI")}</span>
-              </div>
-              ${diffPillsHtml}
-              <div class="cgi-article-text">${bodyHtml}</div>
+          <div class="cgi-article-block">
+            <div class="cgi-article-title">
+              <span>${highlightTextCgi(art.article, CGI_LAST_QUERY)}</span>
+              <span class="cgi-impot-badge">${escapeHtmlCgi(art.impot || "CGI")}</span>
             </div>
-          `;
+            <div class="cgi-article-text">${textHtml}</div>
+          </div>
+        `;
         }).join("");
 
         return `
@@ -1998,6 +1896,7 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span class="cgi-year-badge">CGI ${entry.year}</span>
                 ${statusBadge}
+                ${diffStatsHtml}
               </div>
               <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;">${entry.matches.length} résultat(s)</span>
             </div>
@@ -2007,146 +1906,21 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       }).join("");
     }
 
-    function downloadCgiDiffPdfReport() {
-      if (CGI_LAST_RESULTS.length === 0) return;
-      const changedOnly = CGI_LAST_RESULTS.filter((r) => r.isChanged);
-      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-
-      if (changedOnly.length === 0) {
-        showToast("Aucune modification détectée entre 2007 et 2026 pour cette recherche.");
-        return;
-      }
-
-      const sectionsHtml = changedOnly.map((entry) => {
-        const arts = entry.matches.map((a, idx) => {
-          const oldArt = (entry.prevMatches || []).find((p) => normalizeTextForDiff(p.article) === normalizeTextForDiff(a.article)) || (entry.prevMatches || [])[idx] || (entry.prevMatches || [])[0];
-          const oldTxt = oldArt ? oldArt.texte : "";
-          const diffRes = computeColoredDiff(oldTxt, a.texte, CGI_LAST_QUERY);
-          return `
-            <div class="art-box">
-              <div class="art-head">
-                <strong>${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong>
-                <span class="pills">
-                  <span class="p-add">+ ${diffRes.addedCount} ajouté(s)</span>
-                  <span class="p-del">− ${diffRes.removedCount} supprimé(s)</span>
-                </span>
-              </div>
-              <div class="art-text">${diffRes.html}</div>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="yr-card">
-            <div class="yr-head">
-              <span class="yr-badge">CGI ${entry.prevYear} → CGI ${entry.year}</span>
-              <span class="yr-tag">Modification détectée</span>
-            </div>
-            ${arts}
-          </div>
-        `;
-      }).join("");
-
-      const reportHtml = `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <title>Rapport des Modifications CGI (2007–2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; padding: 28px; color: #1E293B; background: #FFFFFF; line-height: 1.6; }
-    .header { border-bottom: 3px solid #0F3D5E; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-    .header h1 { font-size: 20px; color: #0F3D5E; margin: 0 0 4px 0; }
-    .header p { margin: 0; font-size: 12.5px; color: #475569; }
-    .legend { display: flex; gap: 14px; margin-bottom: 18px; padding: 10px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
-    .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
-    .sw-add { background: #DCFCE7; border: 1px solid #16A34A; }
-    .sw-del { background: #FEE2E2; border: 1px solid #DC2626; }
-    .yr-card { border: 1px solid #CBD5E1; border-left: 5px solid #D97706; border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; page-break-inside: avoid; }
-    .yr-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0; }
-    .yr-badge { background: linear-gradient(135deg, #B45309, #F59E0B); color: #FFF; padding: 4px 12px; border-radius: 6px; font-weight: 800; font-size: 13.5px; }
-    .yr-tag { font-size: 12px; font-weight: 700; color: #B45309; background: #FEF3C7; padding: 3px 10px; border-radius: 999px; }
-    .art-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; margin-top: 8px; }
-    .art-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; color: #0F3D5E; font-size: 13.5px; }
-    .pills { display: flex; gap: 6px; font-size: 11px; }
-    .p-add { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .p-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .art-text { font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; }
-    ins.diff-add { background: #DCFCE7; color: #166534; padding: 1px 3px; border-radius: 3px; font-weight: 700; border-bottom: 2px solid #22C55E; text-decoration: none; }
-    del.diff-del { background: #FEE2E2; color: #991B1B; padding: 1px 3px; border-radius: 3px; text-decoration: line-through; }
-    mark.cgi-hl { background: #FEF08A; font-weight: 700; }
-    .print-bar { margin-bottom: 16px; text-align: right; }
-    .print-btn { background: #DC2626; color: #FFF; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    @media print {
-      .print-bar { display: none !important; }
-      body { padding: 10px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="print-bar">
-    <button class="print-btn" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
-  </div>
-  <div class="header">
-    <div>
-      <h1>Rapport des Modifications CGI Maroc (2007 – 2026)</h1>
-      <p>Recherche : <strong>${escapeHtmlCgi(CGI_LAST_QUERY)}</strong> &bull; <strong>${changedOnly.length}</strong> modification(s) détectée(s) (éditions inchangées exclues)</p>
-    </div>
-    <div style="text-align:right; font-size:12px; color:#475569;">
-      <strong>${APP_CONFIG.STUDENT_NAME}</strong><br/>
-      ${APP_CONFIG.STUDENT_FILIERE} &bull; ${APP_CONFIG.ACADEMIC_YEAR}<br/>
-      Édité le ${todayStr}
-    </div>
-  </div>
-  <div class="legend">
-    <span><span class="sw sw-add"></span> Texte ajouté / nouveau (en vert)</span>
-    <span><span class="sw sw-del"></span> Texte supprimé / remplacé (en rouge barré)</span>
-  </div>
-  ${sectionsHtml}
-  <script>window.addEventListener('load', function(){ setTimeout(function(){ window.print(); }, 350); });<\/script>
-</body>
-</html>`;
-
-      const win = window.open("", "_blank");
-      if (win) {
-        win.document.open();
-        win.document.write(reportHtml);
-        win.document.close();
-        showToast(`Rapport PDF prêt : ${changedOnly.length} modification(s) (2007–2026).`);
-      } else {
-        // Fallback download if popup blocked
-        const blob = new Blob([reportHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `Rapport_Modifications_CGI_2007_2026_${CGI_LAST_QUERY.replace(/[^a-z0-9]/gi, "_").slice(0, 32)}.html`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Popup bloquée : rapport téléchargé (ouvrez-le pour enregistrer en PDF).");
-      }
-    }
-
     function downloadCgiRapport() {
       if (CGI_LAST_RESULTS.length === 0) return;
       const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
       const totalHits = CGI_LAST_RESULTS.reduce((acc, r) => acc + r.matches.length, 0);
       const totalChanges = CGI_LAST_RESULTS.filter((r) => r.isChanged).length;
       const sectionsHtml = CGI_LAST_RESULTS.map((entry) => {
-        const badge = entry.isFirst ? 'Référence initiale' : entry.isChanged ? 'Modification détectée' : 'Texte inchangé';
+        const badge = entry.isFirst ? 'Référence initiale' : entry.isChanged ? `Modification détectée (+ ${entry.addedCount || 0} / − ${entry.removedCount || 0})` : 'Texte inchangé';
         const arts = entry.matches.map((a, idx) => {
-          let txtHtml = highlightTextCgi(a.texte, CGI_LAST_QUERY);
-          if (entry.isChanged && entry.prevMatches && entry.prevMatches.length > 0) {
-            const oldArt = entry.prevMatches.find((p) => normalizeTextForDiff(p.article) === normalizeTextForDiff(a.article)) || entry.prevMatches[idx] || entry.prevMatches[0];
-            if (oldArt) txtHtml = computeColoredDiff(oldArt.texte, a.texte, CGI_LAST_QUERY).html;
-          }
-          return `<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-top:8px;"><strong>${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong><div style="font-size:12.5px;line-height:1.65;white-space:pre-wrap;">${txtHtml}</div></div>`;
+          const textHtml = (entry.isChanged && entry.articleDiffs && entry.articleDiffs[idx]) ? entry.articleDiffs[idx].html : highlightTextCgi(a.texte, CGI_LAST_QUERY);
+          return `<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-top:8px;"><strong>${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong><div style="font-size:12.5px;line-height:1.65;white-space:pre-wrap;">${textHtml}</div></div>`;
         }).join("");
         return `<div style="border:1px solid #CBD5E1;border-left:5px solid ${entry.isChanged ? '#D97706' : '#0D9488'};border-radius:10px;padding:16px 18px;margin-bottom:16px;"><h3>CGI ${entry.year} — ${badge}</h3>${arts}</div>`;
       }).join("");
 
-      const reportHtml = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>Rapport CGI (2007–2026)</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:28px;color:#1E293B;}mark.cgi-hl{background:#FEF08A;font-weight:700;}ins.diff-add{background:#DCFCE7;color:#166534;font-weight:700;border-bottom:2px solid #22C55E;text-decoration:none;padding:1px 3px;border-radius:3px;}del.diff-del{background:#FEE2E2;color:#991B1B;text-decoration:line-through;padding:1px 3px;border-radius:3px;}</style></head><body><h1>Rapport Historique CGI Maroc (2007 – 2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</h1><p>${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE}) — ${todayStr} | ${totalHits} occurrences | ${totalChanges} modifications</p>${sectionsHtml}</body></html>`;
+      const reportHtml = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>Rapport Complet CGI (2007–2026)</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:28px;color:#1E293B;}mark.cgi-hl{background:#FEF08A;font-weight:700;}ins.cgi-diff-add{background:#DCFCE7;color:#166534;padding:1px 4px;border-radius:3px;font-weight:600;text-decoration:none;}del.cgi-diff-del{background:#FEE2E2;color:#991B1B;padding:1px 4px;border-radius:3px;text-decoration:line-through;}</style></head><body><h1>Rapport Complet CGI Maroc (2007 – 2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</h1><p>${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE}) — ${todayStr} | ${totalHits} occurrences | ${totalChanges} modifications</p><p style="font-size:12px;">Légende : <ins class="cgi-diff-add">Texte ajouté</ins> | <del class="cgi-diff-del">Texte supprimé / modifié</del></p>${sectionsHtml}</body></html>`;
       const blob = new Blob([reportHtml], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2158,10 +1932,35 @@ def envoyer_alerte_email(destinataire, sujet, contenu_html):
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function openPdfModifications() {
+      const changedList = CGI_LAST_RESULTS.filter((r) => r.isChanged);
+      if (changedList.length === 0) {
+        showToast("Aucune modification détectée entre 2007 et 2026.");
+        return;
+      }
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+      const sectionsHtml = changedList.map((entry) => {
+        const stats = `(+ ${entry.addedCount || 0} ajouté(s) / − ${entry.removedCount || 0} supprimé(s))`;
+        const arts = entry.matches.map((a, idx) => {
+          const textHtml = (entry.articleDiffs && entry.articleDiffs[idx]) ? entry.articleDiffs[idx].html : highlightTextCgi(a.texte, CGI_LAST_QUERY);
+          return `<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-top:8px;"><strong>${highlightTextCgi(a.article, CGI_LAST_QUERY)}</strong><div style="font-size:12.5px;line-height:1.65;white-space:pre-wrap;margin-top:4px;">${textHtml}</div></div>`;
+        }).join("");
+        return `<div style="border:1px solid #CBD5E1;border-left:5px solid #D97706;border-radius:10px;padding:16px 18px;margin-bottom:16px;page-break-inside:avoid;"><h3>CGI ${entry.year} — Modification détectée <span style="font-size:12.5px;font-weight:600;color:#475569;">${stats}</span></h3>${arts}</div>`;
+      }).join("");
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Veuillez autoriser les fenêtres pop-up pour générer le PDF.");
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>PDF Modifications CGI (2007–2026)</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#1E293B;}h1{color:#0F3D5E;font-size:20px;margin-bottom:4px;}mark.cgi-hl{background:#FEF08A;font-weight:700;}ins.cgi-diff-add{background:#DCFCE7;color:#166534;padding:1px 4px;border-radius:3px;font-weight:600;text-decoration:none;}del.cgi-diff-del{background:#FEE2E2;color:#991B1B;padding:1px 4px;border-radius:3px;text-decoration:line-through;}@media print{body{padding:0;}}</style></head><body><h1>Modifications CGI Maroc (2007 – 2026) — ${escapeHtmlCgi(CGI_LAST_QUERY)}</h1><p style="font-size:13px;color:#475569;margin-bottom:10px;">${APP_CONFIG.STUDENT_NAME} (${APP_CONFIG.STUDENT_FILIERE}) — Édité le ${todayStr} | ${changedList.length} édition(s) modifiée(s)</p><p style="font-size:12px;margin-bottom:18px;">Légende : <ins class="cgi-diff-add">Texte ajouté</ins> &nbsp;|&nbsp; <del class="cgi-diff-del">Texte supprimé / modifié</del></p>${sectionsHtml}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    }
+
     document.getElementById("cgi-btn-search").addEventListener("click", () => runCgiSearch());
     document.getElementById("cgi-search-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runCgiSearch(); } });
     document.getElementById("cgi-btn-rapport").addEventListener("click", downloadCgiRapport);
-    document.getElementById("cgi-btn-rapport-diff").addEventListener("click", downloadCgiDiffPdfReport);
+    document.getElementById("cgi-btn-pdf-modifs").addEventListener("click", openPdfModifications);
     document.querySelectorAll(".cgi-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const q = chip.getAttribute("data-q");
